@@ -75,7 +75,7 @@ def _plain(text: str) -> str:
 # Cross-references are renumbered between revisions ("Figure 39" became "Figure 8-3");
 # their numbers are not values.
 _REFERENCE = re.compile(
-    r"\b(?:figure|fig\.|table|section|equation|chapter|step)\s+\d+(?:[-.]\d+)*", re.IGNORECASE
+    r"\b(figure|fig\.|table|section|equation|chapter|step)\s+\d+(?:[-.]\d+)*", re.IGNORECASE
 )
 
 
@@ -84,11 +84,13 @@ def _without_references(text: str) -> str:
 
 
 def same_text(old: str, new: str) -> bool:
-    """Equal apart from spacing, punctuation and list markers ("I 2C" = "I2C", "- Use" =
-    "Use"). A minus sign before a number counts, so "-0.3 V" and "0.3 V" differ."""
+    """Equal apart from spacing, punctuation, list markers and the numbers of
+    cross-references ("I 2C" = "I2C", "- Use" = "Use", "Table 1" = "Table 7-1"). A minus
+    sign before a number counts, so "-0.3 V" and "0.3 V" differ."""
 
     def key(text: str) -> str:
-        norm = re.sub(r"(?<![\w.])-(?=\d)", "minus", normalize(_plain(text)))
+        text = _REFERENCE.sub(lambda match: match.group(1), _plain(text))
+        norm = re.sub(r"(?<![\w.])-(?=\d)", "minus", normalize(text))
         return re.sub(r"[\W_]+", "", norm)
 
     return key(old) == key(new)
@@ -185,6 +187,13 @@ def value_similarity(old: str, new: str) -> float | None:
     return 100.0 * sum((a & b).values()) / max(sum(a.values()), sum(b.values()))
 
 
+def _values_kept(shorter: str, longer: str) -> float:
+    """Share (0..100) of the shorter quote's values that the longer one also has."""
+    a = Counter((v.number, (v.unit or "").lower()) for v in values_in(shorter))
+    b = Counter((v.number, (v.unit or "").lower()) for v in values_in(longer))
+    return 100.0 * sum((a & b).values()) / sum(a.values()) if a else 100.0
+
+
 def score(old: Side, new: Side) -> float:
     """Similarity 0..100 of two rows.
 
@@ -196,12 +205,20 @@ def score(old: Side, new: Side) -> float:
     quote = fuzz.token_sort_ratio(a, b)
     # One quote contained in the other: extraction quoted one sentence more or less of the
     # same passage, which a plain ratio would punish for the length difference.
-    shorter, longer = sorted((a, b), key=len)
+    (shorter, short_quote), (longer, long_quote) = sorted(
+        ((a, old.quote), (b, new.quote)), key=lambda item: len(item[0])
+    )
+    values = value_similarity(old.quote, new.quote)
+    parts = []
     if len(shorter) >= CONTAINED_MIN_CHARS and shorter in longer:
         quote = max(quote, CONTAINED_SIMILARITY)
-    same_type = 100.0 if old.type == new.type else 0.0
-    values = value_similarity(old.quote, new.quote)
-    parts = [(0.70, quote), (0.05, same_type)]
+        # The values of the extra sentences are no difference either, and the type, which
+        # is read from the quote, may follow them, so it is left out.
+        if values is not None:
+            values = _values_kept(short_quote, long_quote)
+    else:
+        parts.append((0.05, 100.0 if old.type == new.type else 0.0))
+    parts.append((0.70, quote))
     if old.section and new.section:
         parts.append((0.15, fuzz.token_set_ratio(old.section, new.section)))
     if values is not None:
@@ -234,11 +251,17 @@ def assign(old: list[Side], new: list[Side], min_score: float) -> list[tuple[int
 
 
 def word_diff(old: str, new: str) -> list[WordOp]:
-    """A word-level diff of two quotes."""
+    """A word-level diff of two quotes. Words are compared without the punctuation around
+    them, so "voltage" and "voltage," are the same word."""
     a = _WORD.findall(old)
     b = _WORD.findall(new)
+
+    def keys(words: list[str]) -> list[str]:
+        return [re.sub(r"^[^\w°µ]+|[^\w°µ%)]+$", "", word) or word for word in words]
+
+    matcher = difflib.SequenceMatcher(a=keys(a), b=keys(b), autojunk=False)
     ops = []
-    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_opcodes():
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
         ops.append(WordOp(tag, " ".join(a[i1:i2]), " ".join(b[j1:j2])))  # type: ignore[arg-type]
     return ops
 

@@ -73,6 +73,9 @@ def test_values_carry_the_unit_of_their_run_and_masking_hides_them() -> None:
 def test_word_diff_marks_only_the_changed_words() -> None:
     ops = word_diff("The pad must be soldered.", "The pad should be soldered.")
     assert [(o.op, o.old, o.new) for o in ops if o.op != "equal"] == [("replace", "must", "should")]
+    # Punctuation next to a word does not make it a different word.
+    ops = word_diff("Supply voltage 1.8 V", "Supply voltage, TA = 25 °C 1.8 V")
+    assert [(o.op, o.old, o.new) for o in ops if o.op != "equal"] == [("insert", "", "TA = 25 °C")]
 
 
 # ---------- through the API ----------
@@ -202,7 +205,8 @@ def test_spacing_list_markers_and_renumbered_references_are_not_value_changes() 
     assert same_text("– Use PCB with minimal thickness.", "Use PCB with minimal thickness.")
     assert same_text("No I 2C writes.", "No I2C writes.")
     assert not same_text("Supply -0.3 6 V", "Supply 0.3 6 V")
-    old = Side(1, "R1", "obligation", "other", 1, "See Figure 1 for the circuit.", "")
+    assert same_text("Table 1 explains the scheme.", "Table 7-1 explains the scheme.")
+    old = Side(1, "R1", "obligation", "other", 1, "See Figure 1 for the RC circuit.", "")
     new = Side(2, "R2", "obligation", "other", 1, "See Figure 7-1 for the circuit.", "")
     assert describe(old, new) == (["wording"], [])
 
@@ -235,4 +239,8 @@ def test_a_passage_quoted_one_sentence_longer_still_matches() -> None:
     )
     old = Side(1, "R1", "obligation", "performance", 34, short, "typical application")
     new = Side(2, "R2", "obligation", "performance", 34, long, "typical application")
+    assert score(old, new) >= 75
+    # The extra sentence may change the type (read from the quote) and the section
+    # (another heading was found); the passage itself still decides.
+    new = Side(2, "R2", "obligation", "environmental", 34, long, "self-heating effect (she)")
     assert score(old, new) >= 75
