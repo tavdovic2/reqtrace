@@ -51,6 +51,10 @@ _RUN_GAP = re.compile(r"^\s*(?:to|-|/|,|and)?\s*$")
 _STRONG = re.compile(r"\b(?:shall|must|required|requires|mandatory)\b", re.IGNORECASE)
 _WEAK = re.compile(r"\b(?:should|recommended|recommends|may|can)\b", re.IGNORECASE)
 _WORD = re.compile(r"\S+")
+# A quote of at least this many characters that lies inside the other counts as at least
+# this similar (the same passage quoted one sentence longer or shorter).
+CONTAINED_MIN_CHARS = 40
+CONTAINED_SIMILARITY = 85.0
 
 
 @dataclass(frozen=True)
@@ -68,10 +72,33 @@ def _plain(text: str) -> str:
     return re.sub("[\u2010-\u2015\u2212]", "-", text)
 
 
+# Cross-references are renumbered between revisions ("Figure 39" became "Figure 8-3");
+# their numbers are not values.
+_REFERENCE = re.compile(
+    r"\b(?:figure|fig\.|table|section|equation|chapter|step)\s+\d+(?:[-.]\d+)*", re.IGNORECASE
+)
+
+
+def _without_references(text: str) -> str:
+    return _REFERENCE.sub(" ref ", text)
+
+
+def same_text(old: str, new: str) -> bool:
+    """Equal apart from spacing, punctuation and list markers ("I 2C" = "I2C", "- Use" =
+    "Use"). A minus sign before a number counts, so "-0.3 V" and "0.3 V" differ."""
+
+    def key(text: str) -> str:
+        norm = re.sub(r"(?<![\w.])-(?=\d)", "minus", normalize(_plain(text)))
+        return re.sub(r"[\W_]+", "", norm)
+
+    return key(old) == key(new)
+
+
 def values_in(text: str) -> list[Value]:
     """The numbers of a quote with their units, in order. A unit after a run of numbers
-    ("1.8 3.3 5.5 V", "-55 to 155 °C") belongs to every number of the run."""
-    norm = _plain(text)
+    ("1.8 3.3 5.5 V", "-55 to 155 °C") belongs to every number of the run. Numbers of
+    cross-references are left out."""
+    norm = _without_references(_plain(text))
     matches = list(_VALUE.finditer(norm))
     found: list[Value] = []
     for index, match in enumerate(matches):
@@ -91,7 +118,8 @@ def values_in(text: str) -> list[Value]:
 
 def masked(text: str) -> str:
     """The normalised quote with every number and unit replaced by "#"."""
-    return re.sub(r"\s+", " ", _VALUE.sub(" # ", normalize(text))).strip()
+    text = _without_references(normalize(_plain(text)))
+    return re.sub(r"\s+", " ", _VALUE.sub(" # ", text)).strip()
 
 
 def _without_modals(text: str) -> str:
@@ -164,7 +192,13 @@ def score(old: Side, new: Side) -> float:
     the type and the shared values add a little, so that of two similar rows the one with
     the same values wins. The page is a tiny tie-breaker only.
     """
-    quote = fuzz.token_sort_ratio(masked(old.quote), masked(new.quote))
+    a, b = masked(old.quote), masked(new.quote)
+    quote = fuzz.token_sort_ratio(a, b)
+    # One quote contained in the other: extraction quoted one sentence more or less of the
+    # same passage, which a plain ratio would punish for the length difference.
+    shorter, longer = sorted((a, b), key=len)
+    if len(shorter) >= CONTAINED_MIN_CHARS and shorter in longer:
+        quote = max(quote, CONTAINED_SIMILARITY)
     same_type = 100.0 if old.type == new.type else 0.0
     values = value_similarity(old.quote, new.quote)
     parts = [(0.70, quote), (0.05, same_type)]
@@ -214,15 +248,21 @@ def describe(old: Side, new: Side) -> tuple[list[str], list[ValueChange]]:
     changes: list[str] = []
     value_changes: list[ValueChange] = []
     old_values, new_values = values_in(old.quote), values_in(new.quote)
-    for a, b in zip_longest(old_values, new_values):
-        if a == b:
+    # Align the two value lists like words in a diff, so a condition added in front of the
+    # values ("TA = -55 °C to 150 °C 1.8 3.3 5.5 V") does not shift every pair.
+    matcher = difflib.SequenceMatcher(
+        a=[str(v) for v in old_values], b=[str(v) for v in new_values], autojunk=False
+    )
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
             continue
-        value_changes.append(ValueChange(str(a) if a else None, str(b) if b else None))
-        if a and b and a.number == b.number:
-            if "unit" not in changes:
-                changes.append("unit")
-        elif "value" not in changes:
-            changes.append("value")
+        for a, b in zip_longest(old_values[i1:i2], new_values[j1:j2]):
+            value_changes.append(ValueChange(str(a) if a else None, str(b) if b else None))
+            if a and b and a.number == b.number:
+                if "unit" not in changes:
+                    changes.append("unit")
+            elif "value" not in changes:
+                changes.append("value")
     if _without_modals(masked(old.quote)) != _without_modals(masked(new.quote)):
         changes.append("condition" if old.kind == "limit" else "wording")
     if _modality(old.quote) != _modality(new.quote):
@@ -240,7 +280,7 @@ def compare_rows(
     result: list[Comparison] = []
     for i, j, value in pairs:
         o, n = old[i], new[j]
-        if normalize(o.quote) == normalize(n.quote):
+        if same_text(o.quote, n.quote):
             result.append(Comparison("unchanged", o, n, round(value, 1)))
             continue
         changes, values = describe(o, n)
