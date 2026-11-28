@@ -1516,3 +1516,158 @@ mark.flag-word {
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
+
+/* ---------- Revision comparison ---------- */
+
+.compare-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.compare-role {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.compare-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: var(--paper);
+  font-size: 14px;
+}
+
+.compare-table .col-class {
+  width: 12rem;
+}
+
+.compare-table th {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-align: left;
+  border-bottom: 2px solid var(--ink);
+  padding: 6px 8px;
+  overflow-wrap: anywhere;
+}
+
+.compare-table td {
+  vertical-align: top;
+  padding: 8px;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+.compare-side-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.compare-tag {
+  display: inline-block;
+  padding: 0 8px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.compare-tag-changed {
+  border-style: dashed;
+}
+
+.compare-tag-added {
+  background: var(--cabinet);
+  color: var(--paper);
+  border-color: var(--cabinet);
+}
+
+.compare-tag-removed {
+  background: #6f675b;
+  color: var(--paper);
+  border-color: #6f675b;
+}
+
+.compare-kinds,
+.compare-related,
+.compare-carried,
+.compare-recheck {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.compare-recheck,
+.recheck-note {
+  font-weight: 600;
+}
+
+.recheck-note,
+.carried-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
+.value-changes {
+  margin: 4px 0 0;
+  padding-left: 1.1em;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* Old values and words struck through, new ones underlined; no red (the stamp's colour). */
+del.diff-del {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  background: rgb(111 103 91 / 0.18);
+}
+
+ins.diff-ins {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--cabinet);
+  background: rgb(84 99 80 / 0.18);
+}
+
+.compare-unchanged td {
+  color: var(--ink-muted);
+}
+
+@container (max-width: 760px) {
+  .compare-table,
+  .compare-table tbody,
+  .compare-table tr,
+  .compare-table td {
+    display: block;
+  }
+  .compare-table colgroup,
+  .compare-table thead {
+    display: none;
+  }
+  .compare-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .compare-table td {
+    border: 0;
+    padding: 4px 8px;
+  }
+  .compare-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+}
