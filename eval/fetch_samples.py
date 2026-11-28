@@ -6,6 +6,9 @@ git-ignored). Usage:
     python -m eval.fetch_samples            # download (if missing) and verify
     python -m eval.fetch_samples --verify   # only verify a file you saved by hand
 
+Besides the benchmark datasheet (TMP117 Rev. D), two older revisions of it are fetched
+for the revision comparison.
+
 If the download is refused, the script prints how to save the file by hand.
 """
 
@@ -42,7 +45,27 @@ TMP117 = Sample(
     revision_marker="SNOSD82D",
     pages=50,
 )
-SAMPLES = [TMP117]
+# Two older revisions for the revision comparison (README, "Comparing revisions"). TI
+# serves only the latest revision, so these are the Internet Archive's copies of the
+# original TI files ("id_" returns the archived bytes unchanged).
+_ARCHIVE = "https://web.archive.org/web/{stamp}id_/https://www.ti.com/lit/ds/symlink/tmp117.pdf"
+TMP117_REV_B = Sample(
+    name="TI TMP117 datasheet, Rev. B (SNOSD82B, March 2019), archived 2020-02-04",
+    url=_ARCHIVE.format(stamp="20200204234112"),
+    path=Path("samples/tmp117_revB.pdf"),
+    sha256="2b22e7b53d5cee80be8a0f04c368161822c359b1377051896586830e2df5e11a",
+    revision_marker="SNOSD82B",
+    pages=51,
+)
+TMP117_REV_C = Sample(
+    name="TI TMP117 datasheet, Rev. C (SNOSD82C, April 2021), archived 2021-12-13",
+    url=_ARCHIVE.format(stamp="20211213135344"),
+    path=Path("samples/tmp117_revC.pdf"),
+    sha256="66326a0d58624a6279bc104d58657e1aea495726b53a00ff2417a9d4280e8b9b",
+    revision_marker="SNOSD82C",
+    pages=50,
+)
+SAMPLES = [TMP117, TMP117_REV_B, TMP117_REV_C]
 
 
 def file_sha256(path: Path) -> str:

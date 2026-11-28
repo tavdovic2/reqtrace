@@ -1,0 +1,2562 @@
+{
+ "old_document_id": 1,
+ "old_filename": "tmp117_revB.pdf",
+ "new_document_id": 2,
+ "new_filename": "tmp117_revC.pdf",
+ "counts": {
+  "unchanged": 64,
+  "changed": 6,
+  "added": 2,
+  "removed": 3
+ },
+ "carried_over": 0,
+ "rows": [
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 1,
+    "code": "REQ-001",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 4,
+    "quote": "ALERT 3 C2 O Over temperature alert or data-ready signal. This open-drain output requires a pullup resistor.",
+    "section": "pin functions",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 74,
+    "code": "REQ-001",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 4,
+    "quote": "ALERT 3 C2 O Over temperature alert or data-ready signal. This open-drain output requires a pullup resistor.",
+    "section": "table 5-1. pin functions",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 2,
+    "code": "REQ-002",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 4,
+    "quote": "SDA 6 A1 I/O Serial data input and open-drain output. Requires a pullup resistor.",
+    "section": "pin functions",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 75,
+    "code": "REQ-002",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 4,
+    "quote": "SDA 6 A1 I/O Serial data input and open-drain output. Requires a pullup resistor.",
+    "section": "table 5-1. pin functions",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 3,
+    "code": "REQ-003",
+    "kind": "limit",
+    "type": "electrical",
+    "page": 4,
+    "quote": "Supply voltage V+ –0.3 6 V",
+    "section": "absolute maximum ratings",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 76,
+    "code": "REQ-003",
+    "kind": "limit",
+    "type": "electrical",
+    "page": 5,
+    "quote": "Supply voltage V+ –0.3 6 V",
+    "section": "absolute maximum ratings",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 4,
+    "code": "REQ-004",
+    "kind": "limit",
+    "type": "electrical",
+    "page": 4,
+    "quote": "Voltage at SCL, SDA, ALERT and ADD0 –0.3 6 V",
+    "section": "absolute maximum ratings",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 77,
+    "code": "REQ-004",
+    "kind": "limit",
+    "type": "electrical",
+    "page": 5,
+    "quote": "Voltage at SCL, SDA, ALERT and ADD0 –0.3 6 V",
+    "section": "absolute maximum ratings",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 5,
+    "code": "REQ-005",
+    "kind": "limit",
+    "type": "environmental",
+    "page": 4,
+    "quote": "Operating junction temperature, TJ –55 155 °C",
+    "section": "absolute maximum ratings",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 78,
+    "code": "REQ-005",
+    "kind": "limit",
+    "type": "environmental",
+    "page": 5,
+    "quote": "Operating junction temperature, TJ –55 155 °C",
+    "section": "absolute maximum ratings",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 6,
+    "code": "REQ-006",
+    "kind": "limit",
+    "type": "environmental",
+    "page": 4,
+    "quote": "Storage temperature, Tstg –65 155 °C",
+    "section": "absolute maximum ratings",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 79,
+    "code": "REQ-006",
+    "kind": "limit",
+    "type": "environmental",
+    "page": 5,
+    "quote": "Storage temperature, Tstg –65 155 °C",
+    "section": "absolute maximum ratings",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "changed",
+   "old": {
+    "id": 7,
+    "code": "REQ-007",
+    "kind": "limit",
+    "type": "electrical",
+    "page": 5,
+    "quote": "V+ Supply voltage 1.8 3.3 5.5 V",
+    "section": "recommended operating conditions",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 80,
+    "code": "REQ-007",
+    "kind": "limit",
+    "type": "electrical",
+    "page": 5,
+    "quote": "V+ Supply voltage, TA = -55 °C to 150 °C 1.8 3.3 5.5 V",
+    "section": "recommended operating conditions",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 80.6,
+   "changes": [
+    "value",
+    "condition"
+   ],
+   "values": [
+    {
+     "old": null,
+     "new": "-55 °C"
+    },
+    {
+     "old": null,
+     "new": "150 °C"
+    }
+   ],
+   "words": [
+    {
+     "op": "equal",
+     "old": "V+ Supply voltage",
+     "new": "V+ Supply voltage,"
+    },
+    {
+     "op": "insert",
+     "old": "",
+     "new": "TA = -55 °C to 150 °C"
+    },
+    {
+     "op": "equal",
+     "old": "1.8 3.3 5.5 V",
+     "new": "1.8 3.3 5.5 V"
+    }
+   ],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "added",
+   "old": null,
+   "new": {
+    "id": 81,
+    "code": "REQ-008",
+    "kind": "limit",
+    "type": "electrical",
+    "page": 5,
+    "quote": "V+ Supply voltage, TA = -55 °C to 70 °C 1.7 5.5 V",
+    "section": "recommended operating conditions",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": null,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": "REQ-007",
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 8,
+    "code": "REQ-008",
+    "kind": "limit",
+    "type": "interface",
+    "page": 5,
+    "quote": "VI/O SCL, SDA, ALERT and ADD0 0 5.5 V",
+    "section": "recommended operating conditions",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 82,
+    "code": "REQ-009",
+    "kind": "limit",
+    "type": "interface",
+    "page": 5,
+    "quote": "VI/O SCL, SDA, ALERT and ADD0 0 5.5 V",
+    "section": "recommended operating conditions",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 9,
+    "code": "REQ-009",
+    "kind": "limit",
+    "type": "environmental",
+    "page": 5,
+    "quote": "TA Operating free-air temperature –55 150 °C",
+    "section": "recommended operating conditions",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 83,
+    "code": "REQ-010",
+    "kind": "limit",
+    "type": "environmental",
+    "page": 5,
+    "quote": "TA Operating free-air temperature –55 150 °C",
+    "section": "recommended operating conditions",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 10,
+    "code": "REQ-010",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 17,
+    "quote": "To program the EEPROM, first unlock the EEPROM by setting the EUN bit in the EEPROM unlock register.",
+    "section": "programming the eeprom",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 84,
+    "code": "REQ-011",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 18,
+    "quote": "To program the EEPROM, first unlock the EEPROM by setting the EUN bit in the EEPROM unlock register.",
+    "section": "programming the eeprom",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 11,
+    "code": "REQ-011",
+    "kind": "obligation",
+    "type": "process",
+    "page": 17,
+    "quote": "Do not perform any I 2C writes until programming is complete.",
+    "section": "programming the eeprom",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 85,
+    "code": "REQ-012",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 18,
+    "quote": "Do not perform any I2C writes until programming is complete.",
+    "section": "programming the eeprom",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 91.2,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 12,
+    "code": "REQ-012",
+    "kind": "obligation",
+    "type": "process",
+    "page": 17,
+    "quote": "Read this flag to monitor if the programming is complete.",
+    "section": "programming the eeprom",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 86,
+    "code": "REQ-013",
+    "kind": "obligation",
+    "type": "process",
+    "page": 18,
+    "quote": "Read this flag to monitor if the programming is complete.",
+    "section": "programming the eeprom",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 13,
+    "code": "REQ-013",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 17,
+    "quote": "After programming the desired data, issue a general-call reset command to trigger a software reset.",
+    "section": "programming the eeprom",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 87,
+    "code": "REQ-014",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 18,
+    "quote": "After programming the desired data, issue a general-call reset command to trigger a software reset.",
+    "section": "programming the eeprom",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 14,
+    "code": "REQ-014",
+    "kind": "obligation",
+    "type": "safety",
+    "page": 17,
+    "quote": "Avoid using the device to perform temperature conversions when the EEPROM is unlocked.",
+    "section": "programming the eeprom",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 88,
+    "code": "REQ-015",
+    "kind": "obligation",
+    "type": "safety",
+    "page": 18,
+    "quote": "Avoid using the device to perform temperature conversions when the EEPROM is unlocked.",
+    "section": "programming the eeprom",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 15,
+    "code": "REQ-015",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 19,
+    "quote": "The bus must be controlled by a master device that generates the serial clock (SCL), controls the bus access, and generates the START and STOP conditions.",
+    "section": "bus overview",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 89,
+    "code": "REQ-016",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 20,
+    "quote": "The bus must be controlled by a master device that generates the serial clock (SCL), controls the bus access, and generates the START and STOP conditions.",
+    "section": "bus overview",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 16,
+    "code": "REQ-016",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 19,
+    "quote": "During the data transfer, the SDA pin must remain stable when the SCL pin is high because any change in the SDA pin when the SCL pin is high is interpreted as a START or STOP signal.",
+    "section": "bus overview",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 90,
+    "code": "REQ-017",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 20,
+    "quote": "During the data transfer, the SDA pin must remain stable when the SCL pin is high because any change in the SDA pin when the SCL pin is high is interpreted as a START or STOP signal.",
+    "section": "bus overview",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "added",
+   "old": null,
+   "new": {
+    "id": 91,
+    "code": "REQ-018",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 20,
+    "quote": "SN2001088 must not be connected to an I2C bus during active communication.",
+    "section": "bus overview",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": null,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 17,
+    "code": "REQ-017",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 19,
+    "quote": "To communicate with the TMP117, the master must first address slave devices through an address byte.",
+    "section": "serial bus address",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 92,
+    "code": "REQ-019",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 21,
+    "quote": "To communicate with the TMP117, the master must first address slave devices through an address byte.",
+    "section": "serial bus address",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 18,
+    "code": "REQ-018",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 20,
+    "quote": "Every write operation to the TMP117 requires a value for the pointer register.",
+    "section": "writing and reading operation",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 93,
+    "code": "REQ-020",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 21,
+    "quote": "Every write operation to the TMP117 requires a value for the pointer register.",
+    "section": "writing and reading operation",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 19,
+    "code": "REQ-019",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 20,
+    "quote": "To change the register pointer for a read operation, a new value must be written to the pointer register.",
+    "section": "writing and reading operation",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 94,
+    "code": "REQ-021",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 21,
+    "quote": "To change the register pointer for a read operation, a new value must be written to the pointer register.",
+    "section": "writing and reading operation",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 20,
+    "code": "REQ-020",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 20,
+    "quote": "No additional data is required.",
+    "section": "writing and reading operation",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 95,
+    "code": "REQ-022",
+    "kind": "obligation",
+    "type": "other",
+    "page": 21,
+    "quote": "No additional data is required.",
+    "section": "writing and reading operation",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 94.4,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 21,
+    "code": "REQ-021",
+    "kind": "obligation",
+    "type": "performance",
+    "page": 21,
+    "quote": "To avoid activating the timeout function, maintain a communication speed of at least 1 kHz for the SCL operating frequency.",
+    "section": "timeout function",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 96,
+    "code": "REQ-023",
+    "kind": "obligation",
+    "type": "performance",
+    "page": 22,
+    "quote": "To avoid activating the timeout function, maintain a communication speed of at least 1 kHz for the SCL operating frequency.",
+    "section": "timeout function",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 22,
+    "code": "REQ-022",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 21,
+    "quote": "Start Data Transfer: A change in the state of the SDA line from high to low when the SCL line is high defines a START condition.",
+    "section": "timing diagrams",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 97,
+    "code": "REQ-024",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 22,
+    "quote": "Start Data Transfer: A change in the state of the SDA line from high to low when the SCL line is high defines a START condition.",
+    "section": "timing diagrams",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 23,
+    "code": "REQ-023",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 21,
+    "quote": "Acknowledge: Each receiving device, when addressed, is obliged to generate an acknowledge bit.",
+    "section": "timing diagrams",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 98,
+    "code": "REQ-025",
+    "kind": "obligation",
+    "type": "functional",
+    "page": 22,
+    "quote": "Acknowledge: Each receiving device, when addressed, is obliged to generate an acknowledge bit.",
+    "section": "timing diagrams",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 24,
+    "code": "REQ-024",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 21,
+    "quote": "A device that acknowledges must pull down the SDA line during the acknowledge clock pulse in such a way that the SDA line is stable low during the high period of the acknowledge clock pulse.",
+    "section": "timing diagrams",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 99,
+    "code": "REQ-026",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 22,
+    "quote": "A device that acknowledges must pull down the SDA line during the acknowledge clock pulse in such a way that the SDA line is stable low during the high period of the acknowledge clock pulse.",
+    "section": "timing diagrams",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 25,
+    "code": "REQ-025",
+    "kind": "obligation",
+    "type": "performance",
+    "page": 21,
+    "quote": "The user must take setup and hold times into account.",
+    "section": "timing diagrams",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 100,
+    "code": "REQ-027",
+    "kind": "obligation",
+    "type": "performance",
+    "page": 22,
+    "quote": "The user must take setup and hold times into account.",
+    "section": "timing diagrams",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 26,
+    "code": "REQ-026",
+    "kind": "obligation",
+    "type": "performance",
+    "page": 21,
+    "quote": "Write Word Command Timing Diagram",
+    "section": "timing diagrams",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 101,
+    "code": "REQ-028",
+    "kind": "obligation",
+    "type": "performance",
+    "page": 22,
+    "quote": "Write Word Command Timing Diagram",
+    "section": "timing diagrams",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 27,
+    "code": "REQ-027",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 29,
+    "quote": "To support NIST traceability do not delete or reprogram the EEPROM[1] register.",
+    "section": "eeprom1 register (address = 05h) [reset = xxxxh]",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 102,
+    "code": "REQ-029",
+    "kind": "obligation",
+    "type": "interface",
+    "page": 32,
+    "quote": "To support NIST traceability, do not delete or reprogram the EEPROM[1] register.",
+    "section": "eeprom3 register (address = 08h) [reset = xxxxh]",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 98.9,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 28,
+    "code": "REQ-028",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 32,
+    "quote": "The TMP117 operates only as a slave device and communicates with the host through the I 2C-compatible serial interface. SCL is the input pin, SDA is a bidirectional pin, and ALERT is the output. The TMP117 requires a pullup resistor on the SDA, and ALERT pins. The recommended value for the pullup resistors is 5 kΩ. In some applications, the pullup resistor can be lower or higher than 5 kΩ. A 0.1-µF bypass capacitor is recommended to be connected between V+ and GND. An SCL pullup resistor is required if the system microprocessor SCL pin is open-drain. Use a ceramic capacitor type with a temperature rating that matches the operating range of the application, and place the capacitor as close as possible to the V+ pin of the TMP117. The ADD0 pin can be connected directly to GND, V+, SDA and SCL for address selection of four possible unique slave ID addresses. Table 1 explains the addressing scheme. The ALERT output pin can be connected to a microcontroller interrupt that triggers an event that occurred when the temperature limit exceeds the programmable value in registers 02h and 03h. The ALERT pin can be left floating or connected to ground when not in use.",
+    "section": "design requirements",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 103,
+    "code": "REQ-030",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 33,
+    "quote": "The TMP117 operates only as a slave device and communicates with the host through the I2C-compatible serial interface. SCL is the input pin, SDA is a bidirectional pin, and ALERT is the output. The TMP117 requires a pullup resistor on the SDA, and ALERT pins. The recommended value for the pullup resistors is 5 kΩ. In some applications, the pullup resistor can be lower or higher than 5 kΩ. A 0.1-µF bypass capacitor is recommended to be connected between V+ and GND. An SCL pullup resistor is required if the system microprocessor SCL pin is open-drain. Use a ceramic capacitor type with a temperature rating that matches the operating range of the application, and place the capacitor as close as possible to the V+ pin of the TMP117. The ADD0 pin can be connected directly to GND, V+, SDA and SCL for address selection of four possible unique slave ID addresses. Table 7-1 explains the addressing scheme. The ALERT output pin can be connected to a microcontroller interrupt that triggers an event that occurred when the temperature limit exceeds the programmable value in registers 02h and 03h. The ALERT pin can be left floating or connected to ground when not in use.",
+    "section": "design requirements",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 99.2,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 29,
+    "code": "REQ-029",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 33,
+    "quote": "However, if the system environment is noisy (such as when measuring air flow temperatures, power supply fluctuations, intensive communication on a serial bus, and so forth), then higher averaging numbers are recommended to be used.",
+    "section": "noise and averaging",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 104,
+    "code": "REQ-031",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 34,
+    "quote": "However, if the system environment is noisy (such as when measuring air flow temperatures, power supply fluctuations, intensive communication on a serial bus, and so forth), then higher averaging numbers are recommended to be used.",
+    "section": "noise and averaging",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "changed",
+   "old": {
+    "id": 30,
+    "code": "REQ-030",
+    "kind": "obligation",
+    "type": "functional",
+    "page": 34,
+    "quote": "If practical, use the device one-shot mode. If continuous conversion is needed, use the conversion cycle mode with significant standby time.",
+    "section": "typical application",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 105,
+    "code": "REQ-032",
+    "kind": "obligation",
+    "type": "environmental",
+    "page": 34,
+    "quote": "If practical, use the device one-shot mode. If continuous conversion is needed, use the conversion cycle mode with significant standby time. For example, in most cases an 8-sample averaging (125 ms) with a 1-second conversion cycle provides enough time for the device to cool down to the environment temperature and removes the SHE.",
+    "section": "self-heating effect (she)",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 76.7,
+   "changes": [
+    "value",
+    "wording"
+   ],
+   "values": [
+    {
+     "old": null,
+     "new": "8"
+    },
+    {
+     "old": null,
+     "new": "125 ms"
+    },
+    {
+     "old": null,
+     "new": "1"
+    }
+   ],
+   "words": [
+    {
+     "op": "equal",
+     "old": "If practical, use the device one-shot mode. If continuous conversion is needed, use the conversion cycle mode with significant standby time.",
+     "new": "If practical, use the device one-shot mode. If continuous conversion is needed, use the conversion cycle mode with significant standby time."
+    },
+    {
+     "op": "insert",
+     "old": "",
+     "new": "For example, in most cases an 8-sample averaging (125 ms) with a 1-second conversion cycle provides enough time for the device to cool down to the environment temperature and removes the SHE."
+    }
+   ],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 31,
+    "code": "REQ-031",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 34,
+    "quote": "Use the minimal acceptable power supply voltage.",
+    "section": "typical application",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 106,
+    "code": "REQ-033",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 34,
+    "quote": "Use the minimal acceptable power supply voltage.",
+    "section": "self-heating effect (she)",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.4,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 32,
+    "code": "REQ-032",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 34,
+    "quote": "Use a printed-circuit board (PCB) layout that provides minimal thermal resistance to the device.",
+    "section": "typical application",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 107,
+    "code": "REQ-034",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 34,
+    "quote": "Use a printed-circuit board (PCB) layout that provides minimal thermal resistance to the device.",
+    "section": "self-heating effect (she)",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.4,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 33,
+    "code": "REQ-033",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 34,
+    "quote": "Avoid using small-value pullup resistors on the SDA and ALERT pins. Instead, use pullup resistors larger than 2 kΩ.",
+    "section": "typical application",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 108,
+    "code": "REQ-035",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 34,
+    "quote": "Avoid using small-value pullup resistors on the SDA and ALERT pins. Instead, use pullup resistors larger than 2 kΩ.",
+    "section": "self-heating effect (she)",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 87.8,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 34,
+    "code": "REQ-034",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 34,
+    "quote": "Ensure that the SCL and SDA signal levels remain below 10% or above 90% of the device supply voltage.",
+    "section": "typical application",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 109,
+    "code": "REQ-036",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 34,
+    "quote": "Ensure that the SCL and SDA signal levels remain below 10% or above 90% of the device supply voltage.",
+    "section": "self-heating effect (she)",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 87.8,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 35,
+    "code": "REQ-035",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 34,
+    "quote": "Avoid heavy bypass traffic on the data line. Communication to other devices on the same data line increases the supply current even if the device is in SD mode.",
+    "section": "typical application",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 110,
+    "code": "REQ-037",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 34,
+    "quote": "Avoid heavy bypass traffic on the data line. Communication to other devices on the same data line increases the supply current even if the device is in SD mode.",
+    "section": "self-heating effect (she)",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.4,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 36,
+    "code": "REQ-036",
+    "kind": "obligation",
+    "type": "performance",
+    "page": 34,
+    "quote": "Use the highest available communication speed.",
+    "section": "typical application",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 111,
+    "code": "REQ-038",
+    "kind": "obligation",
+    "type": "performance",
+    "page": 34,
+    "quote": "Use the highest available communication speed.",
+    "section": "self-heating effect (she)",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.4,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 37,
+    "code": "REQ-037",
+    "kind": "obligation",
+    "type": "functional",
+    "page": 34,
+    "quote": "When four temperature measurements are needed in four different places simultaneously, triggering a reset is recommended.",
+    "section": "synchronized temperature measurements",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 112,
+    "code": "REQ-039",
+    "kind": "obligation",
+    "type": "functional",
+    "page": 34,
+    "quote": "When four temperature measurements are needed in four different places simultaneously, triggering a reset is recommended.",
+    "section": "synchronized temperature measurements",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "changed",
+   "old": {
+    "id": 38,
+    "code": "REQ-038",
+    "kind": "limit",
+    "type": "electrical",
+    "page": 35,
+    "quote": "The TMP117 operates on a power-supply range from 1.8 V to 5.5 V.",
+    "section": "power supply recommendations",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 113,
+    "code": "REQ-040",
+    "kind": "limit",
+    "type": "electrical",
+    "page": 35,
+    "quote": "The TMP117 operates on a power-supply range from 1.7 V to 5.5 V.",
+    "section": "power supply recommendations",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 94.7,
+   "changes": [
+    "value"
+   ],
+   "values": [
+    {
+     "old": "1.8 V",
+     "new": "1.7 V"
+    }
+   ],
+   "words": [
+    {
+     "op": "equal",
+     "old": "The TMP117 operates on a power-supply range from",
+     "new": "The TMP117 operates on a power-supply range from"
+    },
+    {
+     "op": "replace",
+     "old": "1.8",
+     "new": "1.7"
+    },
+    {
+     "op": "equal",
+     "old": "V to 5.5 V.",
+     "new": "V to 5.5 V."
+    }
+   ],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 39,
+    "code": "REQ-039",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 35,
+    "quote": "A power-supply bypass capacitor is required, which must be placed as close to the supply and ground pins of the device as possible.",
+    "section": "power supply recommendations",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 114,
+    "code": "REQ-041",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 35,
+    "quote": "A power-supply bypass capacitor is required, which must be placed as close to the supply and ground pins of the device as possible.",
+    "section": "power supply recommendations",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "removed",
+   "old": {
+    "id": 42,
+    "code": "REQ-042",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 35,
+    "quote": "RF in Figure 39 must be less than 0.5 kΩ and CF must be at least 100 nF.",
+    "section": "power supply recommendations",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": null,
+   "score": null,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 40,
+    "code": "REQ-040",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 35,
+    "quote": "A recommended value for this supply bypass capacitor is 100 nF.",
+    "section": "power supply recommendations",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 115,
+    "code": "REQ-042",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 35,
+    "quote": "A recommended value for this supply bypass capacitor is 100 nF.",
+    "section": "power supply recommendations",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 41,
+    "code": "REQ-041",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 35,
+    "quote": "Applications with noisy or high-impedance power supplies may require additional decoupling capacitors to reject power-supply noise.",
+    "section": "power supply recommendations",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 116,
+    "code": "REQ-043",
+    "kind": "obligation",
+    "type": "electrical",
+    "page": 35,
+    "quote": "Applications with noisy or high-impedance power supplies may require additional decoupling capacitors to reject power-supply noise.",
+    "section": "power supply recommendations",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 43,
+    "code": "REQ-043",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 35,
+    "quote": "The package thermal pad is not connected to the device ground and should be left unsoldered for best measurement accuracy.",
+    "section": "power supply recommendations",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 117,
+    "code": "REQ-044",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 35,
+    "quote": "The package thermal pad is not connected to the device ground and should be left unsoldered for best measurement accuracy.",
+    "section": "power supply recommendations",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 44,
+    "code": "REQ-044",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 35,
+    "quote": "If the thermal pad is soldered, it must be left floating or grounded.",
+    "section": "power supply recommendations",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 118,
+    "code": "REQ-045",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 35,
+    "quote": "If the thermal pad is soldered, it must be left floating or grounded.",
+    "section": "power supply recommendations",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 45,
+    "code": "REQ-045",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "To achieve a high precision temperature reading for a rigid PCB, do not solder down the thermal pad. For a flexible PCB, the user can solder the thermal pad to increase board level reliability. If thermal pad is soldered it should be connected to the ground or left floating.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 119,
+    "code": "REQ-046",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "To achieve a high precision temperature reading for a rigid PCB, do not solder down the thermal pad. For a flexible PCB, the user can solder the thermal pad to increase board level reliability. If thermal pad is soldered it should be connected to the ground or left floating.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 100.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "changed",
+   "old": {
+    "id": 46,
+    "code": "REQ-046",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Place the power-supply bypass capacitor as close as possible to the supply and ground pins. The recommended value of this bypass capacitor is 0.1 μF.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 120,
+    "code": "REQ-047",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Place the power-supply bypass capacitor as close as possible to the supply and ground pins. The recommended value of this bypass capacitor is 0.1 μF. In some cases, the pullup resistor can be the heat source, therefore, maintain some distance between the resistor and the device.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 88.9,
+   "changes": [
+    "wording"
+   ],
+   "values": [],
+   "words": [
+    {
+     "op": "equal",
+     "old": "Place the power-supply bypass capacitor as close as possible to the supply and ground pins. The recommended value of this bypass capacitor is 0.1 μF.",
+     "new": "Place the power-supply bypass capacitor as close as possible to the supply and ground pins. The recommended value of this bypass capacitor is 0.1 μF."
+    },
+    {
+     "op": "insert",
+     "old": "",
+     "new": "In some cases, the pullup resistor can be the heat source, therefore, maintain some distance between the resistor and the device."
+    }
+   ],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "removed",
+   "old": {
+    "id": 48,
+    "code": "REQ-048",
+    "kind": "limit",
+    "type": "layout",
+    "page": 36,
+    "quote": "Soldering the TMP117 thermal pad to the PCB minimizes the thermal resistance to the PCB, reduces the response time as temperature changes and minimizes the temperature offset between the device and measured object.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": null,
+   "score": null,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": "REQ-049",
+   "carried": ""
+  },
+  {
+   "class": "changed",
+   "old": {
+    "id": 47,
+    "code": "REQ-047",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Mount the TMP116 on the PCB pad to provide the minimum thermal resistance to the measured object surface or to the surrounding air.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 121,
+    "code": "REQ-048",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Mount the TMP117 on the PCB pad to provide the minimum thermal resistance to the measured object surface or to the surrounding air.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 99.4,
+   "changes": [
+    "wording"
+   ],
+   "values": [],
+   "words": [
+    {
+     "op": "equal",
+     "old": "Mount the",
+     "new": "Mount the"
+    },
+    {
+     "op": "replace",
+     "old": "TMP116",
+     "new": "TMP117"
+    },
+    {
+     "op": "equal",
+     "old": "on the PCB pad to provide the minimum thermal resistance to the measured object surface or to the surrounding air.",
+     "new": "on the PCB pad to provide the minimum thermal resistance to the measured object surface or to the surrounding air."
+    }
+   ],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "changed",
+   "old": {
+    "id": 49,
+    "code": "REQ-049",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "For cases when system calibration is not planned, TI recommends not soldering the thermal pad to the PCB.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 122,
+    "code": "REQ-049",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Soldering the TMP117 thermal pad to the PCB minimizes the thermal resistance to the PCB, reduces the response time as temperature changes and minimizes the temperature offset between the device and measured object. Simultaneously the soldering of the thermal pad will, however, introduce mechanical stress that can be a source of additional measurement error. For cases when system calibration is not planned, TI recommends not soldering the thermal pad to the PCB. Due to the small thermal mass of the device, not soldering the thermal pad will have a minimal impact on the described characteristics. Manual device soldering to the PCB creates additional mechanical stress on the package, therefore to prevent precision degradation a standard PCB reflow oven process is highly recommended.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 87.6,
+   "changes": [
+    "wording"
+   ],
+   "values": [],
+   "words": [
+    {
+     "op": "insert",
+     "old": "",
+     "new": "Soldering the TMP117 thermal pad to the PCB minimizes the thermal resistance to the PCB, reduces the response time as temperature changes and minimizes the temperature offset between the device and measured object. Simultaneously the soldering of the thermal pad will, however, introduce mechanical stress that can be a source of additional measurement error."
+    },
+    {
+     "op": "equal",
+     "old": "For cases when system calibration is not planned, TI recommends not soldering the thermal pad to the PCB.",
+     "new": "For cases when system calibration is not planned, TI recommends not soldering the thermal pad to the PCB."
+    },
+    {
+     "op": "insert",
+     "old": "",
+     "new": "Due to the small thermal mass of the device, not soldering the thermal pad will have a minimal impact on the described characteristics. Manual device soldering to the PCB creates additional mechanical stress on the package, therefore to prevent precision degradation a standard PCB reflow oven process is highly recommended."
+    }
+   ],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "removed",
+   "old": {
+    "id": 50,
+    "code": "REQ-050",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Manual device soldering to the PCB creates additional mechanical stress on the package, therefore to prevent precision degradation a standard PCB reflow oven process is highly recommended.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": null,
+   "score": null,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": "REQ-049",
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 51,
+    "code": "REQ-051",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Use PCB with minimal thickness.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 123,
+    "code": "REQ-050",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Use PCB with minimal thickness.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 85.7,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 52,
+    "code": "REQ-052",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Prevent PCB bending which can create a mechanical stress to package.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 124,
+    "code": "REQ-051",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Prevent PCB bending which can create a mechanical stress to package.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.2,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 53,
+    "code": "REQ-053",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Cover bottom of the PCB with copper plane.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 125,
+    "code": "REQ-052",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Cover bottom of the PCB with copper plane.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 85.5,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 54,
+    "code": "REQ-054",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Remove bottom solder mask and cover exposed copper with gold layer if possible.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 126,
+    "code": "REQ-053",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Remove bottom solder mask and cover exposed copper with gold layer if possible.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.4,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 55,
+    "code": "REQ-055",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Use thermal conductive paste between PCB and object surface.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 127,
+    "code": "REQ-054",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Use thermal conductive paste between PCB and object surface.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 56,
+    "code": "REQ-056",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– If PCB has unused internal layers, extend these layers under the sensor.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 128,
+    "code": "REQ-055",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "If PCB has unused internal layers, extend these layers under the sensor.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.3,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 57,
+    "code": "REQ-057",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Minimize amount of copper wires on top of the board.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 129,
+    "code": "REQ-056",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Minimize amount of copper wires on top of the board.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 85.8,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 58,
+    "code": "REQ-058",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– To minimize temperature “leakage” to surrounding air locate sensor in place with minimal air movement. Horizontal surfaces are preferable.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 130,
+    "code": "REQ-057",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "To minimize temperature “leakage” to surrounding air locate sensor in place with minimal air movement. Horizontal surfaces are preferable.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.8,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 59,
+    "code": "REQ-059",
+    "kind": "obligation",
+    "type": "functional",
+    "page": 37,
+    "quote": "– To minimize temperature offset due to “leakage” to surrounding air cover sensor with thermo isolating foam, tape or at least cover with a stain.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 131,
+    "code": "REQ-058",
+    "kind": "obligation",
+    "type": "other",
+    "page": 36,
+    "quote": "To minimize temperature offset due to “leakage” to surrounding air cover sensor with thermo isolating foam, tape or at least cover with a stain.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.8,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 60,
+    "code": "REQ-060",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Design PCB soldering pads bigger than usual, especially package corner pads.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 132,
+    "code": "REQ-059",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Design PCB soldering pads bigger than usual, especially package corner pads.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.3,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 61,
+    "code": "REQ-061",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Use a PCB with thicker copper layers if possible.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 133,
+    "code": "REQ-060",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Use a PCB with thicker copper layers if possible.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 85.7,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 62,
+    "code": "REQ-062",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Cover both side of unused board space with copper layer.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 134,
+    "code": "REQ-061",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Cover both side of unused board space with copper layer.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 85.9,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 63,
+    "code": "REQ-063",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Place PCB vertically along air flow.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 135,
+    "code": "REQ-062",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Place PCB vertically along air flow.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.0,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 64,
+    "code": "REQ-064",
+    "kind": "obligation",
+    "type": "performance",
+    "page": 37,
+    "quote": "– Miniaturize the board to reduce thermal mass. Smaller thermal mass results in faster thermal response.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 136,
+    "code": "REQ-063",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Miniaturize the board to reduce thermal mass. Smaller thermal mass results in faster thermal response.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.6,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 65,
+    "code": "REQ-065",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Place two copper planes of equal size to the top and bottom of the exposed pad.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 137,
+    "code": "REQ-064",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Place two copper planes of equal size to the top and bottom of the exposed pad.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.4,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 66,
+    "code": "REQ-066",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Remove the top solder mask.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 138,
+    "code": "REQ-065",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Remove the top solder mask.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 85.3,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 67,
+    "code": "REQ-067",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– To prevent oxidation, cover any exposed copper with solder paste.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 139,
+    "code": "REQ-066",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "To prevent oxidation, cover any exposed copper with solder paste.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.1,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 68,
+    "code": "REQ-068",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Thermal isolation is required to avoid thermal coupling from heat source components through the PCB.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 140,
+    "code": "REQ-067",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Thermal isolation is required to avoid thermal coupling from heat source components through the PCB.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.6,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 69,
+    "code": "REQ-069",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Avoid running the copper plane underneath the temperature sensor.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 141,
+    "code": "REQ-068",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 36,
+    "quote": "Avoid running the copper plane underneath the temperature sensor.",
+    "section": "note",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 86.1,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 70,
+    "code": "REQ-070",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Maximize the air gap between the sensor and the surrounding copper areas (anti-etch), especially when close to the heat source.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 142,
+    "code": "REQ-069",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "Maximize the air gap between the sensor and the surrounding copper areas (anti-etch), especially when close to the heat source.",
+    "section": "www.ti.com",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 84.3,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 71,
+    "code": "REQ-071",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Create a PCB cutout between sensor and other circuits. Leave a narrow channel away from heat source components as a routing bridge into the island.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 143,
+    "code": "REQ-070",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "Create a PCB cutout between sensor and other circuits. Leave a narrow channel away from heat source components as a routing bridge into the island.",
+    "section": "www.ti.com",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 84.4,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 72,
+    "code": "REQ-072",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– If the heat source is top side, avoid running traces on top; instead, route all signals on the bottom side.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 144,
+    "code": "REQ-071",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "If the heat source is top side, avoid running traces on top; instead, route all signals on the bottom side.",
+    "section": "www.ti.com",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 84.2,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  },
+  {
+   "class": "unchanged",
+   "old": {
+    "id": 73,
+    "code": "REQ-073",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "– Place the board vertically to improve air flow and to reduce dust collection.",
+    "section": "layout guidelines",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "new": {
+    "id": 145,
+    "code": "REQ-072",
+    "kind": "obligation",
+    "type": "layout",
+    "page": 37,
+    "quote": "Place the board vertically to improve air flow and to reduce dust collection.",
+    "section": "www.ti.com",
+    "status": "proposed",
+    "reviewer_note": null,
+    "edited_text": null
+   },
+   "score": 83.9,
+   "changes": [],
+   "values": [],
+   "words": [],
+   "related_code": null,
+   "carried": ""
+  }
+ ]
+}
