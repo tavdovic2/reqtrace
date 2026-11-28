@@ -31,10 +31,12 @@ review.py        human review (status, edited text, note, bulk), counts, merging
 extraction_scope.py  what is in scope: skipped, screened and full sections, tables, obligation and limit rules
 categories.py    requirement types by keyword and pattern rules (model type as fallback)
 quality.py       quality flags (vague, missing unit, compound), computed on read
+compare.py       revision comparison: content matching, one-to-one assignment, classes,
+                 value and word diffs, carrying review decisions over
 verification.py  normalisation with index map, quote location (exact page span),
                  paraphrase support, modality, fragments
 language.py      Bosnian / English detection for the answer language
-export.py        CSV and XLSX
+export.py        CSV and XLSX (requirement tables and comparisons)
 pdf.py           pypdfium2: validation, page count, page text
 llm.py           LLMClient interface, OllamaClient
 ```

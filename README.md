@@ -48,6 +48,10 @@ Ollama sized for a 6 GB GPU.
   Every row can be accepted, rejected or edited, with a note. Exports contain only the
   accepted rows by default. Running extraction again keeps these decisions and the
   codes.
+- **Revision comparison** (see [Comparing revisions](#comparing-revisions)). The
+  requirements of two revisions are matched by content, side by side, as unchanged,
+  changed (with the changed values and words), added or removed. Decisions on unchanged
+  rows carry over; changed rows are marked for review again.
 - **Drawers.** Documents live in drawers. A question can search one drawer, chosen
   documents (API) or the whole cabinet. Temporary drawers delete their documents
   24 hours after upload.
@@ -202,6 +206,112 @@ is, so fixing the wording removes the flag. Each flag says which text set it. In
 table, flags are small markers whose explanation opens on hover, keyboard focus or a tap;
 the words that set them are underlined in the text, and "Has flags" filters the rows.
 
+## Comparing revisions
+
+A datasheet revision rarely says which requirements changed. In the Requirements tab,
+"Compare with…" lines up the extracted requirements of two documents (they may be in
+different drawers): the older one on the left, the newer on the right, which one is
+older shown above the table with a button to swap them. Every row is *unchanged*,
+*changed*, *added* or *removed*; filters show the count of each, changed values and
+changed words are highlighted on both sides, and a page chip opens that page with the
+quote marked. Both documents must have a finished extraction (otherwise `409`, with
+the file name and what to do).
+
+**Matching is by content, never by `REQ-###` code**, because codes are given in
+extraction order and say nothing about another document. Two rows are scored 0–100:
+
+| Part | Weight | How |
+|---|---|---|
+| Quote | 0.70 | Token-sort similarity of the quotes with numbers and units replaced by `#` and cross-references ("Figure 7-1", "Section 8.3") removed, so a changed value still matches. A quote that lies inside a longer one (at least 40 characters) counts as at least 85, and the type and the values of the extra sentences are left out, so a passage quoted one sentence longer is the same row |
+| Section | 0.15 | Similarity of the last heading, when both rows have one |
+| Values | 0.10 | Overlap of the numbers with their units, when either row has any |
+| Type | 0.05 | Same requirement type |
+
+Weights of parts that do not apply are left out and the rest rescaled. A different kind
+(obligation, limit, description) subtracts 25. The page only breaks ties (0.01 per page
+of distance). Pairs are then assigned one to one, best score first, and a pair below
+`COMPARE_MIN_SCORE` (75) is not a match. For limit rows this means the parameter name
+and the conditions decide the match, and the values are compared afterwards.
+
+**Classes.** A matched pair whose text is the same apart from spacing, punctuation,
+list markers and reference numbers ("I 2C" and "I2C", "–" and "-", "Table 1" and
+"Table 7-1") is *unchanged*. Otherwise it is *changed*,
+with what changed: *value*, *unit* or *condition* for limits, *wording* or *modality*
+("must" → "should") for the rest. Value changes are listed with their units
+("1.8 V → 1.7 V") and the quotes are diffed word by word. Unmatched rows are *added* or
+*removed*. A split or a merge cannot be a one-to-one match, so it is never hidden: the
+pieces left over are added or removed rows that name their closest counterpart ("closest:
+REQ-012") when that scores at least `COMPARE_RELATED_SCORE` (60).
+
+**How the thresholds were chosen.** On the synthetic pair in
+`tests/compare_fixture.py`, the true pairs score 88–100 and the highest wrong pair that
+is not resolved by one-to-one assignment scores 64; 75 lies in the gap, a little closer
+to the wrong side, because a changed real row (an added condition, a reworded sentence)
+can lose more than the synthetic ones do. On TMP117 Rev B → C (below), matched rows score
+76.7–100. The rows that are really new or gone score at most 54 against anything in
+the other revision, except the new 1.7 V supply row, which scores 79 against the old
+supply row; that row has a slightly better partner (80.6, the same row with the new
+temperature condition), which one-to-one assignment takes first, so the new row is
+still *added*, with the old row named as closest. 60 for related rows is above the 56–59 that unrelated rows
+reached on the fixture while that limit was tuned.
+
+**Decisions carry over.** Comparing never changes the older document. For an unchanged
+pair, the older row's status, edited text and note are copied to the newer row, unless
+that row already has its own decision; the row then says where they came from
+("Decision carried over from REQ-008 in tmp117_revB.pdf"). For a changed pair the
+acceptance is not carried: the newer row stays as it is, is marked "review again", and shows the
+previous decision and note. The summary says how many decisions were carried over;
+comparing again carries nothing new.
+
+**Exports.** "CSV" and "Excel" above the comparison (or
+`GET /compare/{old}/{new}?format=csv|xlsx`) contain one line per row with the class, both
+codes, both quotes, both pages, the changed values, the kinds of change, the related code
+and the carried-over status.
+
+### Real pairs: TMP117 Rev B → C → D
+
+Two archived revisions of the TI TMP117 datasheet (`SNOSD82B`, `SNOSD82C`; URLs and
+SHA-256 in `eval/fetch_samples.py`) and the current one (`SNOSD82D`):
+
+```bash
+python -m eval.fetch_samples          # downloads into samples/ (never committed)
+python -m eval.run_compare --old samples/tmp117_revB.pdf --new samples/tmp117_revC.pdf
+python -m eval.run_compare --old samples/tmp117_revC.pdf --new samples/tmp117.pdf
+```
+
+Each run extracts both PDFs from scratch (Qdrant and Ollama needed) and writes
+`eval/results/compare_<old>_<new>.md` and `.json`.
+
+| Pair | Rows (old / new) | Unchanged | Changed | Added | Removed |
+|---|---|---|---|---|---|
+| Rev B → Rev C | 73 / 72 | 64 | 6 | 2 | 3 |
+| Rev C → Rev D | 72 / 67 | 65 | 1 | 1 | 6 |
+
+Checked against each PDF's revision history and page text:
+
+- **Rev B → C, changed value:** "The TMP117 operates on a power-supply range from
+  1.8 V to 5.5 V" became "from 1.7 V to 5.5 V" (p. 35), shown as `1.8 V → 1.7 V`. The
+  revision history lists the 1.7 V minimum supply.
+- **Rev B → C, changed condition and added row:** the single "V+ Supply voltage 1.8
+  3.3 5.5 V" row of the recommended operating conditions gained "TA = -55 °C to 150 °C"
+  (`– → -55 °C`, `– → 150 °C`), and a new row "TA = -55 °C to 70 °C 1.7 5.5 V" is
+  *added* with "closest: REQ-007" (p. 5).
+- **Rev B → C, removed and added:** the RC filter rule "RF in Figure 39 must be less than
+  0.5 kΩ and CF must be at least 100 nF" is no longer in Rev C (p. 35), and the new I2C
+  note "… must not be connected to an I2C bus during active communication" is added
+  (p. 20). A typo fix, "Mount the TMP116" → "Mount the TMP117", is a *wording* change.
+- **Rev C → D:** the one changed row, "SN2001088 must not be connected …" → "TMP117 must
+  not be connected …" (p. 20), is exactly the only entry of the Rev D revision history
+  ("Changed device numbers in the Bus Overview section").
+
+Not every difference is a document change. Each revision is extracted separately, and
+the extraction quotes some passages differently from run to run: in Rev C → D the six
+removed rows and the one added row are on both PDFs word for word, and in Rev B → C
+three rows of one paragraph on p. 36 were extracted as one row in Rev C (shown as a
+changed row plus two removed rows that name it as closest), and two quotes were one
+sentence longer (shown as changed). Long-term stability (300 → 1000 hours) changed too, but it
+is in a characteristics table that is not extracted, so it cannot be compared.
+
 ## Architecture
 
 ```mermaid
@@ -302,6 +412,8 @@ All settings are environment variables (or a `.env` file; see `.env.example`).
 | `EXTRACTION_GROUP_CHARS` | `3000` | Size of one model call: consecutive chunks of a top-level section are grouped up to this many characters |
 | `EXTRACTION_CONCURRENCY` | `1` | Parallel model calls; only useful when Ollama has parallel slots that fit in VRAM |
 | `DEDUP_THRESHOLD` | `92` | Similarity above which requirements are merged |
+| `COMPARE_MIN_SCORE` | `75` | Revision comparison: least similarity (0–100) for two rows to be the same requirement |
+| `COMPARE_RELATED_SCORE` | `60` | Revision comparison: least similarity for an added or removed row to name its closest counterpart (possible split or merge) |
 | `CORS_ORIGINS` | `["http://localhost:5173"]` | Allowed browser origins |
 
 ## Performance
@@ -390,6 +502,8 @@ larger. To measure your own machine: `python -m eval.bench_ingestion --pdf <file
 | `GET /documents/{id}/requirements` | The table (`id`, `code`, `kind`, `quote`, `page`, `type`, `paraphrase`, `verified`, `status`, `edited_text`, `reviewer_note`, `reviewed_at`, `not_found`, `requirement_text`), rejection counts, `skipped_sections`, `elapsed_seconds`, `flags` (code, source, explanation and the words that set it), `counts` per review status (and `flagged`) and the merge of the latest extraction (`kept`, `added`, `no_longer_found`). `?status=proposed\|accepted\|rejected\|not_found\|flagged` filters the rows. `?format=csv` or `?format=xlsx` downloads the accepted rows; add `&scope=all` for every row with its review status, note and time |
 | `PATCH /requirements/{id}` | Review one row: `status`, `edited_text` (`null` restores the original), `reviewer_note`. Fields left out are unchanged; a status records `reviewed_at`, `proposed` clears it. The quote and the page cannot be changed |
 | `POST /documents/{id}/requirements/review` | `ids` and `status`: the same status for several rows in one transaction. If any id belongs to another document, nothing changes (`422`) |
+| `POST /compare` | `old_document_id`, `new_document_id`: compare the extracted requirements of two documents (any drawers) and carry review decisions over to unchanged rows. Each row has its `class`, both sides (code, quote, page, status, note), `score`, `changes`, value pairs, a word diff and `related_code`; plus `counts` and `carried_over`. `409` while either extraction is missing or running, `422` for the same document twice |
+| `GET /compare/{old_id}/{new_id}` | The same comparison without carrying anything over; `?format=csv` or `?format=xlsx` downloads it |
 
 ## Evaluation
 
@@ -678,6 +792,15 @@ normal server, so extraction stays sequential (`EXTRACTION_CONCURRENCY=1`).
 - **Matching after re-extraction is exact.** A row is matched by page and normalised
   quote. If a new run quotes a slightly longer or shorter span of the same sentence, it
   counts as a new row, and the reviewed old one is kept as "not found".
+
+- **Revision comparison inherits extraction variance.** Both revisions are extracted
+  separately, so a passage quoted differently in the two runs shows up as changed, or as
+  removed and added, although the document did not change (see the TMP117 pairs above).
+  Check an added or removed row against the other PDF before acting on it. Only
+  extracted rows are compared: a change in a table that is not extracted is not seen.
+- **Comparison does not follow renumbered references.** "Table 1" and "Table 7-1" count
+  as the same text, so a reference that really points elsewhere in the new revision is
+  not reported as a change.
 
 ## Roadmap
 
