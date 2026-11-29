@@ -233,6 +233,40 @@
         "text": "Set by {{words}} in the requirement text.",
         "quote": "Set by {{words}} in the quote."
       }
+    },
+    "compare": {
+      "with": "Compare with",
+      "choose": "Choose another revision…",
+      "older": "Older",
+      "newer": "Newer",
+      "swap": "Swap older and newer",
+      "run": "Compare",
+      "running": "Comparing…",
+      "close": "Close comparison",
+      "failed": "The comparison failed: {{message}}",
+      "summary": "{{all}} rows: {{changed}} changed, {{added}} added, {{removed}} removed, {{unchanged}} unchanged",
+      "carried_one": "{{count}} review decision carried over to the newer revision",
+      "carried_other": "{{count}} review decisions carried over to the newer revision",
+      "filterLabel": "Show rows",
+      "change": "Change",
+      "classes": {
+        "all": "All",
+        "changed": "Changed",
+        "added": "Added",
+        "removed": "Removed",
+        "unchanged": "Unchanged"
+      },
+      "changes": {
+        "value": "value",
+        "unit": "unit",
+        "condition": "condition",
+        "wording": "wording",
+        "modality": "must/should"
+      },
+      "related": "Closest row in the other revision: {{code}} (split or merge?)",
+      "carriedRow": "Decision carried over: {{status}}",
+      "recheckRow": "Review again; the older row was {{status}}",
+      "carriedFrom": "Decision carried over from {{source}}"
     }
   },
   "viewer": {

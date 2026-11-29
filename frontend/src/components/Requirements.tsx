@@ -7,12 +7,14 @@ import {
   exportUrl,
   type DocumentInfo,
   type Drawer,
+  type CompareResult,
   type ExportScope,
   type Requirement,
   type RequirementFlag,
   type RequirementsTable,
 } from "../api";
 import { useErrorMessage } from "../hooks";
+import { CompareView } from "./CompareView";
 import {
   STATUS_FILTERS,
   applyPatch,
@@ -47,11 +49,44 @@ export function Requirements({ drawers, documents, onOpenPage }: RequirementsPro
   const [table, setTable] = useState<RequirementsTable | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Revision comparison: the other document, which of the two is older, and the result.
+  const [compareWithId, setCompareWithId] = useState<number | null>(null);
+  const [selectedIsNewer, setSelectedIsNewer] = useState(true);
+  const [comparison, setComparison] = useState<CompareResult | null>(null);
+  const [comparing, setComparing] = useState(false);
+  const compareId = useId();
 
   const groups = drawers
     .map((drawer) => ({ drawer, docs: (documents[drawer.id] ?? []).filter((d) => d.status === "ready") }))
     .filter((g) => g.docs.length > 0);
-  const selected = groups.flatMap((g) => g.docs).find((d) => d.id === docId) ?? null;
+  const allDocs = groups.flatMap((g) => g.docs);
+  const selected = allDocs.find((d) => d.id === docId) ?? null;
+  const compareWith = allDocs.find((d) => d.id === compareWithId && d.id !== docId) ?? null;
+  const olderDoc = compareWith && selected ? (selectedIsNewer ? compareWith : selected) : null;
+  const newerDoc = compareWith && selected ? (selectedIsNewer ? selected : compareWith) : null;
+  const shownComparison =
+    comparison &&
+    olderDoc &&
+    newerDoc &&
+    comparison.old_document_id === olderDoc.id &&
+    comparison.new_document_id === newerDoc.id
+      ? comparison
+      : null;
+
+  const runCompare = async () => {
+    if (!olderDoc || !newerDoc) return;
+    setError(null);
+    setComparing(true);
+    try {
+      setComparison(await api.compare(olderDoc.id, newerDoc.id));
+      // The newer document's rows may have received carried-over decisions.
+      if (docId !== null) void load(docId);
+    } catch (e) {
+      setError(t("requirements.compare.failed", { message: errorMessage(e) }));
+    } finally {
+      setComparing(false);
+    }
+  };
 
   // Responses for a document that is no longer selected are dropped.
   const selectedRef = useRef<number | null>(null);
@@ -132,7 +167,67 @@ export function Requirements({ drawers, documents, onOpenPage }: RequirementsPro
         <button type="button" onClick={() => void extract()} disabled={docId === null || running || loading}>
           {current && current.status !== "idle" ? t("requirements.rerun") : t("requirements.extract")}
         </button>
+        {selected && current?.status === "done" && (
+          <>
+            <label htmlFor={compareId}>{t("requirements.compare.with")}</label>
+            <select
+              id={compareId}
+              value={compareWith?.id ?? ""}
+              onChange={(event) => {
+                setCompareWithId(event.target.value ? Number(event.target.value) : null);
+                setComparison(null);
+              }}
+            >
+              <option value="">{t("requirements.compare.choose")}</option>
+              {groups.map(({ drawer, docs }) => (
+                <optgroup key={drawer.id} label={drawer.name}>
+                  {docs
+                    .filter((doc) => doc.id !== selected.id)
+                    .map((doc) => (
+                      <option key={doc.id} value={doc.id}>
+                        {doc.filename}
+                      </option>
+                    ))}
+                </optgroup>
+              ))}
+            </select>
+          </>
+        )}
       </div>
+      {olderDoc && newerDoc && (
+        <div className="compare-toolbar">
+          <span>
+            <span className="compare-role">{t("requirements.compare.older")}:</span> {olderDoc.filename}
+          </span>
+          <button
+            type="button"
+            className="quiet review-button"
+            onClick={() => setSelectedIsNewer((value) => !value)}
+            aria-label={t("requirements.compare.swap")}
+            title={t("requirements.compare.swap")}
+          >
+            ⇄
+          </button>
+          <span>
+            <span className="compare-role">{t("requirements.compare.newer")}:</span> {newerDoc.filename}
+          </span>
+          <button type="button" onClick={() => void runCompare()} disabled={comparing}>
+            {comparing ? t("requirements.compare.running") : t("requirements.compare.run")}
+          </button>
+          {shownComparison && (
+            <button
+              type="button"
+              className="quiet"
+              onClick={() => {
+                setComparison(null);
+                setCompareWithId(null);
+              }}
+            >
+              {t("requirements.compare.close")}
+            </button>
+          )}
+        </div>
+      )}
 
       {error && (
         <p className="inline-error" role="alert">
@@ -140,14 +235,19 @@ export function Requirements({ drawers, documents, onOpenPage }: RequirementsPro
         </p>
       )}
       {loading && <p role="status">{t("viewer.loading")}</p>}
-      {current && selected && (
-        <RequirementsBody
-          key={selected.id}
-          table={current}
-          doc={selected}
-          onOpenPage={onOpenPage}
-          updateTable={updateTable}
-        />
+      {shownComparison && olderDoc && newerDoc ? (
+        <CompareView result={shownComparison} oldDoc={olderDoc} newDoc={newerDoc} onOpenPage={onOpenPage} />
+      ) : (
+        current &&
+        selected && (
+          <RequirementsBody
+            key={selected.id}
+            table={current}
+            doc={selected}
+            onOpenPage={onOpenPage}
+            updateTable={updateTable}
+          />
+        )
       )}
     </div>
   );
@@ -765,6 +865,10 @@ function ReviewRow({
               <FlagBadge key={`${flag.code}-${flag.source}`} flag={flag} />
             ))}
           </div>
+        )}
+        {req.recheck_reason && <p className="recheck-note">{req.recheck_reason}</p>}
+        {req.carried_from && (
+          <p className="muted carried-note">{t("requirements.compare.carriedFrom", { source: req.carried_from })}</p>
         )}
         {editing?.field === "note"
           ? editor

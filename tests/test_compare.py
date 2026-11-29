@@ -73,6 +73,9 @@ def test_values_carry_the_unit_of_their_run_and_masking_hides_them() -> None:
 def test_word_diff_marks_only_the_changed_words() -> None:
     ops = word_diff("The pad must be soldered.", "The pad should be soldered.")
     assert [(o.op, o.old, o.new) for o in ops if o.op != "equal"] == [("replace", "must", "should")]
+    # Punctuation next to a word does not make it a different word.
+    ops = word_diff("Supply voltage 1.8 V", "Supply voltage, TA = 25 °C 1.8 V")
+    assert [(o.op, o.old, o.new) for o in ops if o.op != "equal"] == [("insert", "", "TA = 25 °C")]
 
 
 # ---------- through the API ----------
@@ -194,3 +197,50 @@ def test_compare_without_extraction_or_with_itself_is_refused(
     assert same.status_code == 422
     missing = client.post("/compare", json={"old_document_id": old, "new_document_id": 999})
     assert missing.status_code == 404
+
+
+def test_spacing_list_markers_and_renumbered_references_are_not_value_changes() -> None:
+    from app.compare import describe, same_text
+
+    assert same_text("– Use PCB with minimal thickness.", "Use PCB with minimal thickness.")
+    assert same_text("No I 2C writes.", "No I2C writes.")
+    assert not same_text("Supply -0.3 6 V", "Supply 0.3 6 V")
+    assert same_text("Table 1 explains the scheme.", "Table 7-1 explains the scheme.")
+    old = Side(1, "R1", "obligation", "other", 1, "See Figure 1 for the RC circuit.", "")
+    new = Side(2, "R2", "obligation", "other", 1, "See Figure 7-1 for the circuit.", "")
+    assert describe(old, new) == (["wording"], [])
+
+
+def test_values_are_aligned_when_a_condition_is_added_in_front() -> None:
+    from app.compare import describe
+
+    old = Side(1, "R1", "limit", "electrical", 5, "V+ Supply voltage 1.8 3.3 5.5 V", "")
+    new = Side(
+        2,
+        "R2",
+        "limit",
+        "electrical",
+        5,
+        "V+ Supply voltage, TA = -55 °C to 150 °C 1.8 3.3 5.5 V",
+        "",
+    )
+    changes, values = describe(old, new)
+    assert [(v.old, v.new) for v in values] == [(None, "-55 °C"), (None, "150 °C")]
+    assert "condition" in changes
+
+
+def test_a_passage_quoted_one_sentence_longer_still_matches() -> None:
+    from app.compare import score
+
+    short = "If practical, use the device one-shot mode. If continuous conversion is needed, use the conversion cycle mode."
+    long = (
+        short
+        + " For example, an 8-sample averaging with a 1-second cycle lets the device cool down."
+    )
+    old = Side(1, "R1", "obligation", "performance", 34, short, "typical application")
+    new = Side(2, "R2", "obligation", "performance", 34, long, "typical application")
+    assert score(old, new) >= 75
+    # The extra sentence may change the type (read from the quote) and the section
+    # (another heading was found); the passage itself still decides.
+    new = Side(2, "R2", "obligation", "environmental", 34, long, "self-heating effect (she)")
+    assert score(old, new) >= 75

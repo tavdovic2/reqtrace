@@ -1,6 +1,7 @@
 // Typed client for the reqTrace API. All requests go to /api, which the Vite dev server
 // and nginx both forward to the FastAPI backend.
 
+import type { CompareClass, WordOp } from "./compare";
 import { askBody } from "./devMode";
 import type { ReviewPatch, ReviewStatus } from "./review";
 
@@ -108,6 +109,10 @@ export interface Requirement {
   requirement_text: string;
   /** Quality flags, computed by the API when the row is read. */
   flags: RequirementFlag[];
+  /** Set by a revision comparison: the older row whose decision was copied here. */
+  carried_from: string | null;
+  /** Set by a revision comparison: why this row needs review again. */
+  recheck_reason: string | null;
 }
 
 export type FlagCode = "vague" | "missing_unit" | "compound";
@@ -132,6 +137,45 @@ export interface ReviewCounts {
 }
 
 export type ExportScope = "accepted" | "all";
+
+/** One revision's side of a compared row. */
+export interface CompareSide {
+  id: number;
+  code: string;
+  kind: RequirementKind;
+  type: string;
+  page: number;
+  quote: string;
+  section: string;
+  status: string;
+  reviewer_note: string | null;
+  edited_text: string | null;
+}
+
+export interface CompareRow {
+  class: CompareClass;
+  old: CompareSide | null;
+  new: CompareSide | null;
+  score: number | null;
+  /** value, unit, condition, wording, modality */
+  changes: string[];
+  values: { old: string | null; new: string | null }[];
+  words: WordOp[];
+  /** For an added or removed row: the closest row of the other revision (split or merge). */
+  related_code: string | null;
+  /** carried: the older decision was copied; recheck: changed, needs review again. */
+  carried: "carried" | "recheck" | "";
+}
+
+export interface CompareResult {
+  old_document_id: number;
+  old_filename: string;
+  new_document_id: number;
+  new_filename: string;
+  counts: Record<CompareClass, number>;
+  carried_over: number;
+  rows: CompareRow[];
+}
 
 export interface RequirementsTable {
   document_id: number;
@@ -223,6 +267,11 @@ export const api = {
   getRequirements: (docId: number) => request<RequirementsTable>(`/documents/${docId}/requirements`),
   updateRequirement: (id: number, patch: ReviewPatch) =>
     request<Requirement>(`/requirements/${id}`, json("PATCH", patch)),
+  compare: (oldDocumentId: number, newDocumentId: number) =>
+    request<CompareResult>(
+      "/compare",
+      json("POST", { old_document_id: oldDocumentId, new_document_id: newDocumentId, carry_over: true }),
+    ),
   reviewRequirements: (docId: number, ids: number[], status: ReviewStatus) =>
     request<RequirementsTable>(`/documents/${docId}/requirements/review`, json("POST", { ids, status })),
 };
@@ -230,3 +279,6 @@ export const api = {
 export const fileUrl = (docId: number) => `${API_BASE}/documents/${docId}/file`;
 export const exportUrl = (docId: number, format: "csv" | "xlsx", scope: ExportScope = "accepted") =>
   `${API_BASE}/documents/${docId}/requirements?format=${format}&scope=${scope}`;
+
+export const compareExportUrl = (oldId: number, newId: number, format: "csv" | "xlsx") =>
+  `${API_BASE}/compare/${oldId}/${newId}?format=${format}`;

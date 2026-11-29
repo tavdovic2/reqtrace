@@ -242,6 +242,41 @@
         "text": "Okidač: {{words}} u tekstu zahtjeva.",
         "quote": "Okidač: {{words}} u citatu."
       }
+    },
+    "compare": {
+      "with": "Uporedi sa",
+      "choose": "Izaberite drugu reviziju…",
+      "older": "Starija",
+      "newer": "Novija",
+      "swap": "Zamijeni stariju i noviju",
+      "run": "Uporedi",
+      "running": "Poređenje…",
+      "close": "Zatvori poređenje",
+      "failed": "Poređenje nije uspjelo: {{message}}",
+      "summary": "{{all}} redova: {{changed}} promijenjeno, {{added}} dodano, {{removed}} uklonjeno, {{unchanged}} nepromijenjeno",
+      "carried_one": "{{count}} odluka prenesena u noviju reviziju",
+      "carried_few": "{{count}} odluke prenesene u noviju reviziju",
+      "carried_other": "{{count}} odluka preneseno u noviju reviziju",
+      "filterLabel": "Prikaži redove",
+      "change": "Promjena",
+      "classes": {
+        "all": "Svi",
+        "changed": "Promijenjeni",
+        "added": "Dodani",
+        "removed": "Uklonjeni",
+        "unchanged": "Nepromijenjeni"
+      },
+      "changes": {
+        "value": "vrijednost",
+        "unit": "jedinica",
+        "condition": "uslov",
+        "wording": "formulacija",
+        "modality": "mora/treba"
+      },
+      "related": "Najbliži red u drugoj reviziji: {{code}} (podijeljen ili spojen?)",
+      "carriedRow": "Odluka prenesena: {{status}}",
+      "recheckRow": "Pregledati ponovo; stariji red je bio {{status}}",
+      "carriedFrom": "Odluka prenesena iz {{source}}"
     }
   },
   "viewer": {
