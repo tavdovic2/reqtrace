@@ -107,6 +107,9 @@
     "download": "Download",
     "csv": "CSV",
     "excel": "Excel",
+    "reqif": "ReqIF",
+    "reqifHelpLabel": "What is ReqIF?",
+    "reqifHelp": "ReqIF is the exchange format of requirements tools such as IBM DOORS and Siemens Polarion. Import this file there; exporting the same document again updates the same objects instead of adding copies.",
     "columns": {
       "id": "ID",
       "quote": "Quote (verbatim)",

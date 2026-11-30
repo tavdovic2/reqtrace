@@ -902,6 +902,8 @@ button:where(:not(.drawer-front)):disabled {
 
 .downloads {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
   font-family: var(--mono);
   font-size: 13px;
@@ -910,6 +912,36 @@ button:where(:not(.drawer-front)):disabled {
 .downloads a {
   color: var(--ink);
   font-weight: 600;
+}
+
+/* "?" next to the ReqIF link: a short explanation that opens below the row on click,
+   tap or Enter. */
+.reqif-help-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.reqif-help-toggle[aria-expanded="true"] {
+  background: var(--ink);
+  color: #fffdf6;
+}
+
+.reqif-help {
+  flex-basis: 100%;
+  max-width: 60ch;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 13px;
 }
 
 .paraphrase-note {

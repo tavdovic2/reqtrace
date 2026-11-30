@@ -277,8 +277,11 @@ export const api = {
 };
 
 export const fileUrl = (docId: number) => `${API_BASE}/documents/${docId}/file`;
-export const exportUrl = (docId: number, format: "csv" | "xlsx", scope: ExportScope = "accepted") =>
-  `${API_BASE}/documents/${docId}/requirements?format=${format}&scope=${scope}`;
+export const exportUrl = (
+  docId: number,
+  format: "csv" | "xlsx" | "reqif" | "reqifz",
+  scope: ExportScope = "accepted",
+) => `${API_BASE}/documents/${docId}/requirements?format=${format}&scope=${scope}`;
 
 export const compareExportUrl = (oldId: number, newId: number, format: "csv" | "xlsx") =>
   `${API_BASE}/compare/${oldId}/${newId}?format=${format}`;
