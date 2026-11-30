@@ -222,7 +222,7 @@ def test_special_characters_are_escaped_and_unicode_is_kept() -> None:
     xml = to_reqif(ROWS[:1], SOURCE, "all")
     validate(xml)
     text = xml.decode("utf-8")
-    assert xml.startswith(b"<?xml version='1.0' encoding='utf-8'?>")
+    assert xml.startswith(b'<?xml version="1.0" encoding="UTF-8"?>\n<REQ-IF ')
     assert "RF &lt; 0.5 kΩ &amp; CF ≥ 100 nF" in text
     for char in "µμΩ°–“”≤≥":
         assert char in text

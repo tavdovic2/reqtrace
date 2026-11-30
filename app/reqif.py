@@ -39,6 +39,7 @@ XSI_NS = "http://www.w3.org/2001/XMLSchema-instance"
 MEDIA_TYPE = "application/xml"
 REQIFZ_MEDIA_TYPE = "application/zip"
 TOOL_ID = "reqTrace"
+XML_DECLARATION = b'<?xml version="1.0" encoding="UTF-8"?>\n'
 
 # All identifiers live in this UUID v5 namespace (itself a v5 UUID of the tool's name).
 NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/tavdovic2/reqtrace/reqif")
@@ -431,7 +432,8 @@ def to_reqif(
     add_hierarchy(specification, tree.children)
 
     _indent_outside_xhtml(root)
-    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+    # The declaration exactly as the Implementation Guide writes it (section 2.3).
+    return XML_DECLARATION + ET.tostring(root, encoding="unicode").encode("utf-8") + b"\n"
 
 
 def _indent_outside_xhtml(root: ET.Element) -> None:
