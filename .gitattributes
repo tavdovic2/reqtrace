@@ -1,0 +1,2 @@
+# Third-party schema files are kept byte for byte; their SHA-256 is checked.
+tests/schemas/reqif/** -text

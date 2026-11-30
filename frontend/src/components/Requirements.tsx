@@ -328,6 +328,8 @@ function ReviewTable({
   const [announcement, setAnnouncement] = useState("");
   const [helpOpen, setHelpOpen] = useState(false);
   const [exportScope, setExportScope] = useState<ExportScope>("accepted");
+  const [reqifHelpOpen, setReqifHelpOpen] = useState(false);
+  const reqifHelpId = useId();
   const rowRefs = useRef(new Map<number, HTMLTableRowElement>());
   const editorRef = useRef<HTMLTextAreaElement | null>(null);
   const pendingFocus = useRef<number | null>(null);
@@ -542,7 +544,7 @@ function ReviewTable({
           ))}
         </p>
         {rows.length > 0 && (
-          <p className="downloads">
+          <div className="downloads">
             <label htmlFor={exportId}>{t("requirements.review.exportLabel")}:</label>
             <select
               id={exportId}
@@ -558,7 +560,25 @@ function ReviewTable({
             <a href={exportUrl(doc.id, "xlsx", exportScope)} download>
               {t("requirements.excel")}
             </a>
-          </p>
+            <a href={exportUrl(doc.id, "reqif", exportScope)} download title={t("requirements.reqifHelp")}>
+              {t("requirements.reqif")}
+            </a>
+            <button
+              type="button"
+              className="reqif-help-toggle"
+              aria-label={t("requirements.reqifHelpLabel")}
+              aria-expanded={reqifHelpOpen}
+              aria-controls={reqifHelpId}
+              onClick={() => setReqifHelpOpen((open) => !open)}
+            >
+              ?
+            </button>
+            {reqifHelpOpen && (
+              <p id={reqifHelpId} className="reqif-help">
+                {t("requirements.reqifHelp")}
+              </p>
+            )}
+          </div>
         )}
       </div>
       {rows.length > 0 && (

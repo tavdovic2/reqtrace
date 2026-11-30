@@ -110,6 +110,9 @@
     "download": "Preuzmi",
     "csv": "CSV",
     "excel": "Excel",
+    "reqif": "ReqIF",
+    "reqifHelpLabel": "Šta je ReqIF?",
+    "reqifHelp": "ReqIF je format za razmjenu između alata za zahtjeve kao što su IBM DOORS i Siemens Polarion. Uvezite ovaj fajl tamo; ponovni izvoz istog dokumenta ažurira iste objekte umjesto da dodaje kopije.",
     "columns": {
       "id": "ID",
       "quote": "Citat (doslovno)",

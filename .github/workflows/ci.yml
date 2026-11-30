@@ -33,10 +33,23 @@ jobs:
         run: ruff check .
       - name: Ruff format
         run: ruff format --check .
+      # The OMG ReqIF schema files are not committed (their licence does not clearly allow
+      # it): they are downloaded from pinned URLs, checked against pinned SHA-256 values
+      # and cached. The W3C files they import are in tests/schemas/reqif/w3c.
+      - name: Cache the ReqIF schema files
+        uses: actions/cache@v4
+        with:
+          path: tests/schemas/reqif/omg
+          key: reqif-schema-${{ hashFiles('tests/schemas/fetch_reqif.py') }}
+      - name: Fetch and verify the ReqIF schema files
+        run: python -m tests.schemas.fetch_reqif
       # Tests use in-memory Qdrant, a fake embedder, an offline PDF parser and a fake LLM:
-      # no GPU, no Ollama, no model downloads.
+      # no GPU, no Ollama, no model downloads. Schema validation runs offline as well;
+      # in CI a missing schema file fails the ReqIF tests instead of skipping them.
       - name: Tests
         run: pytest -q
+        env:
+          REQIF_SCHEMA_REQUIRED: "1"
 
   frontend:
     runs-on: ubuntu-24.04

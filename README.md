@@ -48,6 +48,9 @@ Ollama sized for a 6 GB GPU.
   Every row can be accepted, rejected or edited, with a note. Exports contain only the
   accepted rows by default. Running extraction again keeps these decisions and the
   codes.
+- **ReqIF export** (see [Exporting to ReqIF](#exporting-to-reqif)). The table also
+  downloads as a ReqIF 1.2 file for requirements tools, with section chapters and stable
+  identifiers, validated against the official schema in tests.
 - **Revision comparison** (see [Comparing revisions](#comparing-revisions)). The
   requirements of two revisions are matched by content, side by side, as unchanged,
   changed (with the changed values and words), added or removed. Decisions on unchanged
@@ -312,6 +315,83 @@ changed row plus two removed rows that name it as closest), and two quotes were 
 sentence longer (shown as changed). Long-term stability (300 → 1000 hours) changed too, but it
 is in a characteristics table that is not extracted, so it cannot be compared.
 
+## Exporting to ReqIF
+
+ReqIF (OMG Requirements Interchange Format, version 1.2) is the format requirements tools
+such as IBM DOORS, DOORS Next and Siemens Polarion use to exchange requirements. "ReqIF"
+next to CSV and Excel in the Requirements tab, or
+`GET /documents/{id}/requirements?format=reqif`, downloads the table as a `.reqif` file
+(`application/xml`, named `<document>_requirements.reqif`, or `..._all.reqif` with
+`scope=all`). `format=reqifz` gives the same file in a zip (`.reqifz`). The scope is the
+same as for the other exports: accepted rows (default) or all rows with their status.
+
+**Names.** Attribute names follow the prostep ivip *ReqIF Implementation Guide* v1.10
+(January 2024) where it defines a standard attribute: `ReqIF.ForeignID`, `ReqIF.Text`,
+`ReqIF.ChapterName`, `ReqIF.Name` and `ReqIF.Description`. The guide reserves the
+`ReqIF.` prefix for those, so every other attribute is prefixed `reqTrace.`.
+
+| Attribute (LONG-NAME) | Datatype | Value |
+|---|---|---|
+| `ReqIF.ForeignID` | String | The code, `REQ-###` |
+| `ReqIF.Text` | XHTML | The requirement: the edited text if there is one, otherwise the extracted text (paraphrase, else quote). Line breaks become `<br/>` |
+| `reqTrace.TextPlain` | String | `ReqIF.Text` as plain text, for tools that do not read XHTML |
+| `reqTrace.OriginalText` | String | The extracted text before any edit |
+| `reqTrace.Quote` | String | The verbatim quote from the PDF |
+| `reqTrace.Kind` | Enumeration | `obligation`, `limit` |
+| `reqTrace.Type` | Enumeration | `functional`, `performance`, `electrical`, `interface`, `environmental`, `safety`, `layout`, `process`, `other` |
+| `reqTrace.SourceDocument` | String | The PDF's file name |
+| `reqTrace.Page` | Integer | The page of the quote |
+| `reqTrace.ReviewStatus` | Enumeration | `proposed`, `accepted`, `rejected` |
+| `reqTrace.ReviewerNote` | String | The reviewer's note |
+| `reqTrace.ReviewedAt` | Date | Time of the review decision (UTC) |
+| `reqTrace.QualityFlags` | Enumeration, multi-valued | `vague`, `missing_unit`, `compound` |
+
+An empty value (no note, no review yet, no flags) is left out, which ReqIF reads as
+"not set". Strings are limited to 65,535 characters, as the guide asks for a limit.
+The specification carries `ReqIF.Name` (the file name) and `ReqIF.Description` (where
+the rows come from).
+
+**Structure.** One `SPECIFICATION` per exported document. A requirement's section is
+found again from the document's chunks (the chunk on its page that holds the quote best
+gives the heading path, as in the revision comparison). Each heading becomes a chapter
+object, a `SPEC-OBJECT` of type "Chapter" whose only attribute is `ReqIF.ChapterName`,
+and the nesting of `SPEC-HIERARCHY` elements gives the levels, as the guide recommends
+instead of XHTML headings. Requirements sit under their deepest heading in page order;
+a row without a known section stays at the top level. On TMP117 this gives, for example,
+`7 Detailed Description > 7.5 Programming > 7.5.3 I 2 C and SMBus Interface > 7.5.3.1
+Serial Interface > 7.5.3.1.1 Bus Overview > REQ-017` (heading text as the PDF parser
+read it).
+
+**Identifiers.** Every `IDENTIFIER` is `_` followed by a UUID v5 of the PDF's SHA-256
+and the requirement code (for a chapter, its heading path; for datatypes and attribute
+definitions, their fixed names). An XML ID cannot start with a digit, hence the `_`.
+Exporting the same document again gives the same identifiers, so a tool that imported
+the file before updates its objects instead of creating duplicates. The guide requires
+identifiers to stay the same across exports. A new revision of a datasheet is a
+different PDF and gets new identifiers. `LAST-CHANGE` is the review time, or the
+extraction time for rows nobody has reviewed. The header has the creation time,
+`REQ-IF-TOOL-ID` `reqTrace`, `SOURCE-TOOL-ID` `reqTrace 0.1.0` and the file name as
+title. It is the only part that differs between two exports of the same table.
+
+**Checked in tests.**
+- Every test export is validated against the official ReqIF 1.2 schema, fully offline
+  (see [tests/schemas/README.md](tests/schemas/README.md) for the files and their
+  licences).
+- It is parsed back, and every attribute of every row is compared with the original:
+  Unicode (µ, μ, Ω, °, en dashes, typographic quotes), `<` and `&`, empty notes, edited
+  and unedited text, every status, and flags.
+- strictdoc's [`reqif`](https://github.com/strictdoc-project/reqif) library (Apache-2.0,
+  dev dependency only) reads the same file as an independent parser and must find the
+  same values.
+
+**Opening a file.** Import it into a ReqIF tool such as IBM DOORS, DOORS Next or
+Polarion, or open it in a ReqIF editor such as Eclipse ProR (part of the archived Eclipse
+RMF project) or formalmind Studio. Import into these tools has not been tested yet (see
+Limitations). For a quick
+look without a requirements tool, `reqif dump file.reqif out.html` (installed with the
+dev dependencies) writes an HTML page of the contents, and
+`reqif validate --use-reqif-schema file.reqif` checks it.
+
 ## Architecture
 
 ```mermaid
@@ -499,7 +579,7 @@ larger. To measure your own machine: `python -m eval.bench_ingestion --pdf <file
 | `DELETE /documents/{id}` | Delete a document with its vectors and file |
 | `POST /ask` | `question`, optional `drawer_id`, optional `doc_ids` → `answer`, `answered`, `sources` (each with `filename`, `doc_id`, `page`, `snippet`, and `highlights`: every evidence passage the answer relies on from that page, exactly as in the page text, for the page view to mark; `highlight` is the first of them) and `lines` (one per claim, with the indexes of its sources). With `"debug": true` (off by default) also `debug`: the searched phrasings, the retrieved chunks with rank, page and score, and each discarded claim with its reason |
 | `POST /documents/{id}/requirements` | Start extraction (`202`); poll the GET endpoint for progress |
-| `GET /documents/{id}/requirements` | The table (`id`, `code`, `kind`, `quote`, `page`, `type`, `paraphrase`, `verified`, `status`, `edited_text`, `reviewer_note`, `reviewed_at`, `not_found`, `requirement_text`), rejection counts, `skipped_sections`, `elapsed_seconds`, `flags` (code, source, explanation and the words that set it), `counts` per review status (and `flagged`) and the merge of the latest extraction (`kept`, `added`, `no_longer_found`). `?status=proposed\|accepted\|rejected\|not_found\|flagged` filters the rows. `?format=csv` or `?format=xlsx` downloads the accepted rows; add `&scope=all` for every row with its review status, note and time |
+| `GET /documents/{id}/requirements` | The table (`id`, `code`, `kind`, `quote`, `page`, `type`, `paraphrase`, `verified`, `status`, `edited_text`, `reviewer_note`, `reviewed_at`, `not_found`, `requirement_text`), rejection counts, `skipped_sections`, `elapsed_seconds`, `flags` (code, source, explanation and the words that set it), `counts` per review status (and `flagged`) and the merge of the latest extraction (`kept`, `added`, `no_longer_found`). `?status=proposed\|accepted\|rejected\|not_found\|flagged` filters the rows. `?format=csv`, `?format=xlsx` or `?format=reqif` (ReqIF 1.2, `application/xml`; `reqifz` for the zipped file) downloads the accepted rows; add `&scope=all` for every row with its review status, note and time |
 | `PATCH /requirements/{id}` | Review one row: `status`, `edited_text` (`null` restores the original), `reviewer_note`. Fields left out are unchanged; a status records `reviewed_at`, `proposed` clears it. The quote and the page cannot be changed |
 | `POST /documents/{id}/requirements/review` | `ids` and `status`: the same status for several rows in one transaction. If any id belongs to another document, nothing changes (`422`) |
 | `POST /compare` | `old_document_id`, `new_document_id`: compare the extracted requirements of two documents (any drawers) and carry review decisions over to unchanged rows. Each row has its `class`, both sides (code, quote, page, status, note), `score`, `changes`, value pairs, a word diff and `related_code`; plus `counts` and `carried_over`. `409` while either extraction is missing or running, `422` for the same document twice |
@@ -798,6 +878,13 @@ normal server, so extraction stays sequential (`EXTRACTION_CONCURRENCY=1`).
   removed and added, although the document did not change (see the TMP117 pairs above).
   Check an added or removed row against the other PDF before acting on it. Only
   extracted rows are compared: a change in a table that is not extracted is not seen.
+- **ReqIF import into DOORS and Polarion is untested.** The files validate against the
+  ReqIF 1.2 schema and follow the Implementation Guide's names, and two independent
+  parsers read them back, but no import into DOORS, DOORS Next or Polarion has been
+  tried. How each tool maps the `reqTrace.` attributes and the chapter objects is up to
+  its import settings.
+- **ReqIF chapters depend on the parsed headings.** A heading the PDF parser missed or
+  misread ("I 2 C") shows up the same way in the chapter hierarchy.
 - **Comparison does not follow renumbered references.** "Table 1" and "Table 7-1" count
   as the same text, so a reference that really points elsewhere in the new revision is
   not reported as a change.
@@ -813,6 +900,7 @@ normal server, so extraction stays sequential (`EXTRACTION_CONCURRENCY=1`).
 
 ```bash
 ruff check . && ruff format --check .
+python -m tests.schemas.fetch_reqif         # once: OMG ReqIF schema files (else skipped)
 pytest -q                                   # no GPU, Ollama or network needed
 cd frontend && npm run check:i18n && npm run format:check && npm test && npm run build
 ```

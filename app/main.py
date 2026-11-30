@@ -12,7 +12,7 @@ from fastapi import BackgroundTasks, Depends, FastAPI, File, Query, Request, Upl
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 
-from app import compare, documents, export, requirements, review
+from app import compare, documents, export, reqif, requirements, review
 from app.config import Settings
 from app.errors import ReqTraceError
 from app.llm import LLMOutputError, LLMUnavailableError
@@ -282,6 +282,8 @@ def _register_routes(app: FastAPI) -> None:
                 "content": {
                     "text/csv": {},
                     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {},
+                    "application/xml": {},
+                    "application/zip": {},
                 }
             },
         },
@@ -290,7 +292,7 @@ def _register_routes(app: FastAPI) -> None:
     def get_requirements(
         doc_id: int,
         services: ServicesDep,
-        format: Annotated[Literal["json", "csv", "xlsx"], Query()] = "json",
+        format: Annotated[Literal["json", "csv", "xlsx", "reqif", "reqifz"], Query()] = "json",
         status: Annotated[
             StatusFilter | None,
             Query(description="JSON only: rows with this review status, or 'not_found'."),
@@ -300,31 +302,37 @@ def _register_routes(app: FastAPI) -> None:
             Query(description="Downloads only: accepted rows (default) or all rows with status."),
         ] = "accepted",
     ) -> RequirementsResponse | Response:
-        """The requirement table as JSON, or as a CSV / Excel download.
+        """The requirement table as JSON, or as a CSV, Excel or ReqIF download.
 
         Downloads contain the accepted rows by default (`scope=accepted`), with the edited
         text where there is one and always the verbatim quote and page; `scope=all` adds
-        every row with its review status, note and review time.
+        every row with its review status, note and review time. `reqif` is a ReqIF 1.2
+        file for requirements tools (DOORS, Polarion, ...); `reqifz` is that file zipped.
         """
         if format == "json":
             return requirements.get_requirements(services, doc_id, status)
         table = requirements.get_requirements(services, doc_id)
         stem = Path(documents.get_document(services, doc_id).filename).stem
-        suffix = "" if scope == "accepted" else "_all"
+        name = f"{stem}_requirements{'' if scope == 'accepted' else '_all'}"
         if format == "csv":
             content: str | bytes = export.to_csv(table.requirements, scope)
             media_type = "text/csv; charset=utf-8"
-        else:
+        elif format == "xlsx":
             content = export.to_xlsx(table.requirements, scope)
             media_type = XLSX_MEDIA_TYPE
+        else:
+            rows = export.select_rows(table.requirements, scope)
+            content = reqif.to_reqif(
+                table.requirements, reqif.source_document(services, doc_id, rows), scope
+            )
+            media_type = reqif.MEDIA_TYPE
+            if format == "reqifz":
+                content = reqif.to_reqifz(content, f"{name}.reqif")
+                media_type = reqif.REQIFZ_MEDIA_TYPE
         return Response(
             content,
             media_type=media_type,
-            headers={
-                "Content-Disposition": (
-                    f'attachment; filename="{stem}_requirements{suffix}.{format}"'
-                )
-            },
+            headers={"Content-Disposition": f'attachment; filename="{name}.{format}"'},
         )
 
     @app.patch(

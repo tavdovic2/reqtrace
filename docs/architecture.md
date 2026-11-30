@@ -37,6 +37,8 @@ verification.py  normalisation with index map, quote location (exact page span),
                  paraphrase support, modality, fragments
 language.py      Bosnian / English detection for the answer language
 export.py        CSV and XLSX (requirement tables and comparisons)
+reqif.py         ReqIF 1.2 export: datatypes, attributes, chapter hierarchy, stable ids
+sections.py      a requirement's heading path, found again from its page's chunks
 pdf.py           pypdfium2: validation, page count, page text
 llm.py           LLMClient interface, OllamaClient
 ```
