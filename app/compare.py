@@ -35,6 +35,7 @@ from app.errors import ConflictError, NotFoundError, UnprocessableError
 from app.extraction_scope import heading_text
 from app.review import code_number, is_reviewed
 from app.schemas import CompareResponse, CompareRow, CompareSide, ValueChangeOut, WordOpOut
+from app.sections import ChunksByPage, chunks_by_page, section_path
 from app.services import Services
 from app.verification import display_quote, normalize
 
@@ -351,15 +352,10 @@ def counts(rows: list[Comparison]) -> dict[str, int]:
 # ---------- documents ----------
 
 
-def _section_of(quote: str, page: int, chunks_by_page: dict[int, list[tuple[str, str]]]) -> str:
-    """The last heading of the chunk on `page` that holds the quote best."""
-    candidates = chunks_by_page.get(page, [])
-    if not candidates:
-        return ""
-    needle = normalize(quote)[:120]
-    section, _text = max(candidates, key=lambda c: fuzz.partial_ratio(needle, c[1]))
-    last = section.split(" > ")[-1] if section else ""
-    return heading_text(last)
+def _section_of(quote: str, page: int, pages: ChunksByPage) -> str:
+    """The last heading of the row's section, as section rules see it."""
+    path = section_path(quote, page, pages)
+    return heading_text(path[-1]) if path else ""
 
 
 def _sides(services: Services, session: Session, doc_id: int) -> tuple[Document, list[Side]]:
@@ -376,9 +372,7 @@ def _sides(services: Services, session: Session, doc_id: int) -> tuple[Document,
             f"Requirement extraction for '{document.filename}' {state}; extract its "
             "requirements first, then compare."
         )
-    chunks_by_page: dict[int, list[tuple[str, str]]] = {}
-    for chunk in services.store.document_chunks(doc_id):
-        chunks_by_page.setdefault(chunk.page, []).append((chunk.section, normalize(chunk.text)))
+    pages = chunks_by_page(services, doc_id)
     sides = []
     for row in sorted(document.requirements, key=lambda r: (r.page, code_number(r.code))):
         if row.not_found:
@@ -391,7 +385,7 @@ def _sides(services: Services, session: Session, doc_id: int) -> tuple[Document,
                 type=row.type,
                 page=row.page,
                 quote=display_quote(row.quote),
-                section=_section_of(row.quote, row.page, chunks_by_page),
+                section=_section_of(row.quote, row.page, pages),
                 status=row.status,
                 edited_text=row.edited_text,
                 reviewer_note=row.reviewer_note,
