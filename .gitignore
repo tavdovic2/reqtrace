@@ -38,3 +38,6 @@ samples/*.pdf
 # Local development notes
 docs/decisions.md
 docs/progress.md
+
+# OMG ReqIF schema files: downloaded by `python -m tests.schemas.fetch_reqif`, not committed
+tests/schemas/reqif/omg/

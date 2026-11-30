@@ -26,6 +26,9 @@ dev = [
     "pytest==9.2.0",
     "ruff==0.17.5",
     "fpdf2==2.9.0",
+    # ReqIF tests: schema validation and an independent reader of the exported files.
+    "lxml==6.1.3",
+    "reqif==0.1.1",
 ]
 
 [build-system]
@@ -52,6 +55,7 @@ ignore = ["ANN401", "SIM905"]
 "app/quality.py" = ["RUF001"]
 "tests/test_verification.py" = ["RUF001"]
 "tests/test_compare.py" = ["RUF001"]
+"tests/test_reqif.py" = ["RUF001"]
 "tests/test_eval.py" = ["RUF001"]
 "tests/test_eval_matching.py" = ["RUF001"]
 "tests/test_eval_datasets.py" = ["RUF001"]
